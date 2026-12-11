@@ -100,7 +100,7 @@ class ProgressionStorage {
       'legend':level>=50,
     };
     var changed=false;
-    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await _rewardEvent('achievement',achievement.title,achievement.emoji,achievement.rewardXp);}}
+    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await _rewardEvent('achievement',achievement.title,achievement.emoji,achievement.rewardXp);await recordXp(amount:achievement.rewardXp,source:'Achievement',description:achievement.title);}}
     if(changed)await p.setStringList(_unlockedKey,stored);
     return stored;
   }
