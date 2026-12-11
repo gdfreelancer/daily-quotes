@@ -51,6 +51,18 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Category analytics showing completed quests by category.
 - All reports are calculated on-device from quest history, habit check-ins and XP history; no analytics service or network connection is used.
 
+## Phase 7 – Player profile, customization and settings
+- Player profile, editable player name and avatar selection.
+- Player statistics for level, XP, completed quests, habits and unlocked achievements.
+- Light accent theme selection and quest card spacing preferences.
+- Custom quest categories, default reminder preference and reminder advance-notice preference.
+- Daily quest target, default custom quest XP and personal streak milestone settings.
+- Notification preference management; actual scheduled notification delivery remains a future feature.
+- General settings and saved language preference (English, Hindi or Gujarati); full interface translation is not yet included.
+- Local JSON data export by copy-to-clipboard and JSON import/restore.
+- About, privacy, feedback-copy and rate-app information screens.
+- Settings are stored locally using SharedPreferences. No backend, account, cloud sync or additional packages.
+
 ## Offline-first
 No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
 
@@ -66,6 +78,7 @@ No backend, API, Firebase, account or runtime network dependency is required. On
 - lib/features/habits: habit and challenge models, local storage, dashboard, forms, details, calendar, streaks, statistics and challenge flows.
 - lib/features/rewards: XP ledger, level progression, achievement evaluation, badge collection and reward history.
 - lib/features/analytics: local analytics aggregation, calendar, history, trend reports and reusable analytics widgets.
+- lib/features/settings: player profile, app preferences, local data backup/restore and information screens.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
