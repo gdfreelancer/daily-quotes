@@ -6,8 +6,8 @@ import '../../rewards/services/progression_storage.dart';
 import '../../dashboard/services/dashboard_storage.dart';
 
 class AnalyticsSnapshot {
-  const AnalyticsSnapshot({required this.quests,required this.questHistory,required this.habits,required this.habitDates,required this.xpHistory,required this.totalXp,required this.currentStreak,required this.dailyQuestCounts,required this.dailyHabitCounts,required this.dailyXp,required this.categories});
-  final List<Quest> quests;
+  const AnalyticsSnapshot({required this.quests,required this.questHistory,required this.createdQuestCount,required this.habits,required this.habitDates,required this.xpHistory,required this.totalXp,required this.currentStreak,required this.dailyQuestCounts,required this.dailyHabitCounts,required this.dailyXp,required this.categories});
+  final List<Quest> quests;final int createdQuestCount;
   final List<Map<String,Object?>> questHistory,xpHistory;
   final List<Habit> habits;
   final Map<String,List<DateTime>> habitDates;
@@ -17,7 +17,7 @@ class AnalyticsSnapshot {
   int get missedQuests=>quests.where((q)=>q.status==QuestStatus.missed).length;
   int get activeQuests=>quests.where((q)=>q.status==QuestStatus.active).length;
   int get completedHabits=>habitDates.values.fold<int>(0,(a,b)=>a+b.length);
-  int get activityDays=>{...dailyQuestCounts.keys,...dailyHabitCounts.keys}.where((k)=>(dailyQuestCounts[k]??0)+(dailyHabitCounts[k]??0)>0).length;
+  int get currentActivityStreak {final keys=activityDates.map(HabitStorage.dayKey).toSet();var cursor=DateTime.now();if(!keys.contains(HabitStorage.dayKey(cursor)))cursor=cursor.subtract(const Duration(days:1));var run=0;while(keys.contains(HabitStorage.dayKey(cursor))){run++;cursor=cursor.subtract(const Duration(days:1));}return run;}\n  String get mostProductiveWeekday {final counts=weekdayCounts();if(counts.values.every((v)=>v==0))return 'Not enough data';return counts.entries.reduce((a,b)=>a.value>=b.value?a:b).key;}\n  int get activityDays=>{...dailyQuestCounts.keys,...dailyHabitCounts.keys}.where((k)=>(dailyQuestCounts[k]??0)+(dailyHabitCounts[k]??0)>0).length;
   int get bestStreak {
     final days=activityDates.toList()..sort();
     var best=0,run=0;DateTime? previous;
@@ -48,7 +48,7 @@ class AnalyticsStorage {
   static Future<AnalyticsSnapshot> load() async {
     await QuestStorage.markOverdueAsMissed();
     final quests=await QuestStorage.getAll();
-    final questHistory=await QuestStorage.history();
+    final questHistory=await QuestStorage.history();\n    final questEvents=await QuestStorage.events();
     final habits=await HabitStorage.getHabits();
     final dates=<String,List<DateTime>>{};
     final dailyHabits=<String,int>{};
@@ -65,6 +65,6 @@ class AnalyticsStorage {
     final xpHistory=await ProgressionStorage.xpHistory();
     final dailyXp=<String,int>{};
     for(final entry in xpHistory){final date=DateTime.tryParse(entry['date'] as String? ?? '');if(date!=null){final key=HabitStorage.dayKey(date);dailyXp[key]=(dailyXp[key]??0)+(entry['amount'] as int? ?? 0);}}
-    return AnalyticsSnapshot(quests:quests,questHistory:questHistory,habits:habits,habitDates:dates,xpHistory:xpHistory,totalXp:await ProgressionStorage.totalXp(),currentStreak:await DashboardStorage.getStreak(),dailyQuestCounts:dailyQuests,dailyHabitCounts:dailyHabits,dailyXp:dailyXp,categories:categories);
+    return AnalyticsSnapshot(quests:quests,questHistory:questHistory,createdQuestCount:questEvents.where((e)=>e['type']=='created').length,habits:habits,habitDates:dates,xpHistory:xpHistory,totalXp:await ProgressionStorage.totalXp(),currentStreak:await DashboardStorage.getStreak(),dailyQuestCounts:dailyQuests,dailyHabitCounts:dailyHabits,dailyXp:dailyXp,categories:categories);
   }
 }
