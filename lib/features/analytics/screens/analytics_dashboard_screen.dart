@@ -19,7 +19,7 @@ class AnalyticsDashboardScreen extends StatelessWidget {
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Progress & analytics',style:TextStyle(fontWeight:FontWeight.w900))),body:AnalyticsLoader(builder:(context,data)=>ListView(padding:const EdgeInsets.fromLTRB(20,8,20,28),children:[
   const Text('Your journey, in perspective',style:TextStyle(fontSize:23,fontWeight:FontWeight.w900)),const SizedBox(height:5),const Text('A clear picture of the effort you have put in.',style:TextStyle(color:AppColors.muted,fontSize:12)),const SizedBox(height:18),
   Row(children:[Expanded(child:AnalyticsMetric(emoji:'🎯',value:'${data.completedQuests}',label:'Quests completed')),const SizedBox(width:10),Expanded(child:AnalyticsMetric(emoji:'🌱',value:'${data.completedHabits}',label:'Habit check-ins'))]),const SizedBox(height:10),
-  Row(children:[Expanded(child:AnalyticsMetric(emoji:'🔥',value:'${data.currentStreak}',label:'Current streak')),const SizedBox(width:10),Expanded(child:AnalyticsMetric(emoji:'⚡',value:'${data.totalXp}',label:'Total XP'))]),
+  Row(children:[Expanded(child:AnalyticsMetric(emoji:'🔥',value:'${data.currentActivityStreak}',label:'Current streak')),const SizedBox(width:10),Expanded(child:AnalyticsMetric(emoji:'⚡',value:'${data.totalXp}',label:'Total XP'))]),
   const AnalyticsSection('Your reports'),
   _tile(context,'🗓️','Calendar dashboard','Explore activity by day and month',const CalendarDashboardScreen()),
   _tile(context,'📅','Daily history','Review your activity on a selected date',const DailyHistoryScreen()),
