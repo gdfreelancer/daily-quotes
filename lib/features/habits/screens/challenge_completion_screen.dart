@@ -21,6 +21,7 @@ class _ChallengeCompletionScreenState extends State<ChallengeCompletionScreen> {
   Future<void> _claim() async {
     final before = await ProgressionStorage.totalXp();
     final result = await HabitStorage.claim(widget.challenge);
+    if (result) await ProgressionStorage.unlockedIds();
     final after = await ProgressionStorage.totalXp();
     if (!mounted) return;
     setState(() { claimed = result; loading = false; });
