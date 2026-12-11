@@ -7,7 +7,7 @@ import 'quest_category_screen.dart';
 import 'quest_difficulty_screen.dart';
 class QuestFormScreen extends StatefulWidget{const QuestFormScreen({super.key,this.quest});final Quest? quest;@override State<QuestFormScreen> createState()=>_QuestFormScreenState();}
 class _QuestFormScreenState extends State<QuestFormScreen>{final _form=GlobalKey<FormState>();late TextEditingController _title,_description,_notes,_xp;String _category='Fitness',_difficulty='Medium',_repeat='Never',_icon='✨',_time='09:00';bool _reminder=false,_saving=false;DateTime _start=DateTime.now(),_due=DateTime.now();int _color=0xFF21865B,_customIntervalDays=2;
-static const _categories=['Fitness','Learning','Wellness','Productivity','Health','Social'],_icons=['✨','🏃','📚','🧘','💧','🎨','💚','🧹','🎯','🌿'],_colors=[0xFF21865B,0xFF4385D7,0xFF9B69C8,0xFFE79A43,0xFFE16F78,0xFF40A5A0];
+static const _icons=['✨','🏃','📚','🧘','💧','🎨','💚','🧹','🎯','🌿'],_colors=[0xFF21865B,0xFF4385D7,0xFF9B69C8,0xFFE79A43,0xFFE16F78,0xFF40A5A0];
 @override void initState(){super.initState();final q=widget.quest;_title=TextEditingController(text:q?.title??'');_description=TextEditingController(text:q?.description??'');_notes=TextEditingController(text:q?.notes??'');_xp=TextEditingController(text:(q?.xp??30).toString());if(q!=null){_category=q.category;_difficulty=q.difficulty;_repeat=q.repeat;_icon=q.icon;_color=q.colorValue;_start=q.startDate;_due=q.dueDate;_reminder=q.reminderEnabled;_time=q.reminderTime;_customIntervalDays=q.customIntervalDays;}}
 @override void dispose(){_title.dispose();_description.dispose();_notes.dispose();_xp.dispose();super.dispose();}
 String _fmt(DateTime d)=>d.day.toString()+'/'+d.month.toString()+'/'+d.year.toString();
