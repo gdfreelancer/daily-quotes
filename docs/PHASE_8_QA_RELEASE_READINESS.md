@@ -1,22 +1,18 @@
 # Phase 8 – QA and release readiness
 
-## Automated checks
+## Manual Android release checks
 
 Run the same checks as the manual-only Android workflow:
 
 ```bash
 flutter pub get
 flutter analyze --no-fatal-infos
-flutter test
 flutter build apk --release
 ```
 
 The workflow is `.github/workflows/android-release.yml`. It runs only through `workflow_dispatch` and uploads `app-release.apk` as a workflow artifact.
 
-Current automated test coverage:
-- XP level boundaries and XP remaining within a level.
-- Quest model serialization, including active and missed statuses.
-- Local date key formatting, legacy date normalization and calendar-day arithmetic.
+The repository's `test/` directory was intentionally removed as requested. No automated Flutter test suite is currently retained in this repository.
 
 ## Physical-device QA checklist
 
@@ -66,5 +62,5 @@ These checks require an Android device. Mark each item only after verifying it o
 ## Verification status
 
 - Source-level delimiter and relative-import checks were performed during implementation.
-- Flutter analysis, automated tests and release APK build have **not** been run in the implementation environment because the Flutter SDK is unavailable there.
+- Flutter analysis and release APK build have **not** been run in the implementation environment because the Flutter SDK is unavailable there.
 - The GitHub Actions workflow is configured for manual execution. Its first successful run and the physical-device checklist above are still pending.

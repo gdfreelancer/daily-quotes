@@ -69,10 +69,10 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Added local calendar-date helpers for recurrence and daily date keys.
 - Added scheduled local quest and daily habit reminders, Android notification permission requests, reminder reconciliation at app startup and cancellation when quests are completed, missed or deleted.
 - Added JSON backup/restore for both SharedPreferences settings and SQLite-backed app data, with native file save/pick support and clipboard fallback; version 1 backups remain importable.
-- Added automated progression, quest serialization and local calendar-date tests.
 - Added a device QA checklist for airplane mode, upgrade migration, notification lifecycle, backup/restore, duplicate rewards and performance checks.
 - Physical-device QA and the first successful release workflow run remain to be completed.
-- Added a manual-only Android release workflow for dependency installation, analysis, tests, release APK build and artifact upload.
+- Added a manual-only Android release workflow for dependency installation, analysis, release APK build and artifact upload.
+- The repository `test/` directory has been removed as requested; the release workflow therefore does not run an automated test suite.
 - Core functionality remains available without an internet connection.
 
 ## Offline-first
