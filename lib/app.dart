@@ -3,7 +3,7 @@ import 'core/storage/onboarding_storage.dart';
 import 'features/onboarding/screens/splash_screen.dart';
 import 'features/onboarding/screens/welcome_screen.dart';
 import 'features/onboarding/screens/setup_complete_screen.dart';
-import 'features/onboarding/screens/app_ready_screen.dart';
+import 'features/dashboard/screens/home_dashboard_screen.dart';
 
 class AppEntry extends StatelessWidget {
   const AppEntry({super.key});
@@ -16,7 +16,7 @@ class AppRoutes {
     final completed = await OnboardingStorage.isCompleted();
     if (!context.mounted) return;
     Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-      builder: (_) => completed ? const AppReadyScreen() : const WelcomeScreen(),
+      builder: (_) => completed ? const HomeDashboardScreen() : const WelcomeScreen(),
     ));
   }
   static void finishSetup(BuildContext context) {
