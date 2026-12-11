@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+import '../widgets/settings_widgets.dart';
+class RateAppScreen extends StatelessWidget{const RateAppScreen({super.key});@override Widget build(BuildContext context)=>const SettingsPage(title:'Rate Daily Quests',child:Column(children:[Text('⭐',style:TextStyle(fontSize:64)),SizedBox(height:14),Text('Thank you for using Daily Quests!',style:TextStyle(fontSize:20,fontWeight:FontWeight.w800),textAlign:TextAlign.center),SizedBox(height:10),Text('A public app-store listing is not configured in this build, so a rating link is not available yet.',textAlign:TextAlign.center,style:TextStyle(color:Colors.grey,height:1.5))]));}
