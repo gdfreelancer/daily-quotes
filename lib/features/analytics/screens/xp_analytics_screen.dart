@@ -3,8 +3,8 @@ import '../../../core/theme/app_theme.dart';
 import '../services/analytics_storage.dart';
 import '../widgets/analytics_widgets.dart';
 
-class XPAnalyticsScreen extends StatelessWidget{
- const XPAnalyticsScreen({super.key});
+class XpAnalyticsScreen extends StatelessWidget{
+ const XpAnalyticsScreen({super.key});
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('XP Analytics')),body:AnalyticsLoader(builder:(context,data){
  final now=DateTime.now();final start=DateTime(now.year,now.month,now.day).subtract(const Duration(days:29));final activities=data.activitiesBetween(start,now);final xp=data.xpBetween(start,now);
  return ListView(padding:const EdgeInsets.all(20),children:[
