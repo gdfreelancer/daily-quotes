@@ -11,6 +11,8 @@ import 'player_level_details_screen.dart';
 import 'quick_add_quest_screen.dart';
 import 'streak_details_screen.dart';
 import 'daily_summary_screen.dart';
+import '../../quests/screens/quest_management_screen.dart';
+import '../../quests/screens/quest_form_screen.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -63,7 +65,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             const SizedBox(height: 12), Row(children: [Text('$_done completed', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12)), const Spacer(), Text('${_quests.length-_done} remaining', style: const TextStyle(color: AppColors.muted, fontSize: 12))]),
           ]))),
           const SizedBox(height: 22),
-          SectionHeading('Your daily quests', action: 'See all', onTap: () => _open(DailyQuestPreviewScreen(quests: _quests))),
+          SectionHeading('Your daily quests', action: 'Manage all', onTap: () => _open(const QuestManagementScreen())),
           const SizedBox(height: 8),
           ..._quests.take(3).map((q) => Padding(padding: const EdgeInsets.only(bottom: 9), child: DashboardCard(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13), child: Row(children: [
             Text(q.emoji, style: const TextStyle(fontSize: 25)), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -72,7 +74,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             ])),
             Checkbox(value: q.isCompleted, activeColor: AppColors.green, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)), onChanged: (_) => _toggle(q)),
           ])))),
-          OutlinedButton(onPressed: () => _open(const QuickAddQuestScreen()), child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('＋', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)), SizedBox(width: 8), Text('Add a quest')]), style: OutlinedButton.styleFrom(foregroundColor: AppColors.green, side: const BorderSide(color: AppColors.green), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))), 
+          OutlinedButton(onPressed: () => _open(const QuestFormScreen()), child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('＋', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)), SizedBox(width: 8), Text('Add a quest')]), style: OutlinedButton.styleFrom(foregroundColor: AppColors.green, side: const BorderSide(color: AppColors.green), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))), 
           const SizedBox(height: 20),
           Row(children: [
             Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('🔥', style: TextStyle(fontSize: 25)), const SizedBox(height: 8), Text('$_streak day streak', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), const SizedBox(height: 3), const Text('Keep showing up', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
