@@ -9,7 +9,7 @@ class QuestStatisticsScreen extends StatelessWidget{
  final now=DateTime.now();final start=DateTime(2000);final activities=data.activitiesBetween(start,now);final xp=data.xpBetween(start,now);
  return ListView(padding:const EdgeInsets.all(20),children:[
   AnalyticsCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('QUEST STATISTICS',style:TextStyle(fontSize:10,letterSpacing:1.3,color:AppColors.muted,fontWeight:FontWeight.w900)),const SizedBox(height:8),Text('$activities',style:const TextStyle(fontSize:32,fontWeight:FontWeight.w900)),const Text('activities in this period',style:TextStyle(color:AppColors.muted,fontSize:11)),const SizedBox(height:12),Text('+ $xp XP recorded',style:const TextStyle(color:AppColors.green,fontWeight:FontWeight.w900))])),
-  const AnalyticsSection('Quest totals'),AnalyticsMetric(emoji:'➕',value:'${data.quests.length}',label:'Currently tracked quests'),AnalyticsMetric(emoji:'✅',value:'${data.completedQuests}',label:'Completed occurrences'),AnalyticsMetric(emoji:'⏰',value:'${data.missedQuests}',label:'Currently missed quests'),AnalyticsMetric(emoji:'📝',value:'${data.activeQuests}',label:'Active quests'),const AnalyticsSection('Completion trend • last 30 days'),...analyticsDailyBars(data,now)
+  const AnalyticsSection('Quest totals'),AnalyticsMetric(emoji:'➕',value:'${data.createdQuestCount}',label:'Total quests created'),AnalyticsMetric(emoji:'✅',value:'${data.completedQuests}',label:'Completed occurrences'),AnalyticsMetric(emoji:'⏰',value:'${data.missedQuests}',label:'Currently missed quests'),AnalyticsMetric(emoji:'📝',value:'${data.activeQuests}',label:'Active quests'),const AnalyticsSection('Completion trend • last 30 days'),...analyticsDailyBars(data,now)
  ]);
  }));
 }
