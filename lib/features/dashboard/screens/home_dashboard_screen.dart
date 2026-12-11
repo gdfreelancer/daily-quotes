@@ -14,6 +14,9 @@ import '../../quests/screens/quest_management_screen.dart';
 import '../../quests/screens/quest_form_screen.dart';
 import '../../habits/screens/habit_dashboard_screen.dart';
 import '../../habits/screens/challenge_dashboard_screen.dart';
+import '../../rewards/screens/rewards_dashboard_screen.dart';
+import '../../rewards/screens/level_up_screen.dart';
+import '../../rewards/services/progression_storage.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -35,7 +38,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     if (!mounted) return;
     setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _loading = false; });
   }
-  Future<void> _toggle(DailyQuest quest) async { if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } await _load(); }
+  Future<void> _toggle(DailyQuest quest) async { final before=await ProgressionStorage.totalXp(); if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } final after=await ProgressionStorage.totalXp(); await _load(); if(after>before&&ProgressionStorage.levelForXp(after)>ProgressionStorage.levelForXp(before)&&mounted){await _open(LevelUpScreen(level:ProgressionStorage.levelForXp(after)));} }
   Future<void> _open(Widget page) async { await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)); await _load(); }
   String get _date { final d = DateTime.now(); const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; return '${days[d.weekday-1]}, ${months[d.month-1]} ${d.day}'; }
 
@@ -56,7 +59,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           const SizedBox(height: 24),
           Row(children: [const Text('TODAY', style: TextStyle(fontSize: 10, letterSpacing: 1.4, color: AppColors.muted, fontWeight: FontWeight.w800)), const Spacer(), Text(_date, style: const TextStyle(fontSize: 12, color: AppColors.muted, fontWeight: FontWeight.w600))]),
           const SizedBox(height: 13),
-          GestureDetector(onTap: () => _open(PlayerLevelDetailsScreen(xp: _xp)), child: Container(padding: const EdgeInsets.all(21), decoration: BoxDecoration(borderRadius: BorderRadius.circular(25), gradient: const LinearGradient(colors: [Color(0xFF23865C), Color(0xFF145E42)], begin: Alignment.topLeft, end: Alignment.bottomRight)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          GestureDetector(onTap: () => _open(const RewardsDashboardScreen()), child: Container(padding: const EdgeInsets.all(21), decoration: BoxDecoration(borderRadius: BorderRadius.circular(25), gradient: const LinearGradient(colors: [Color(0xFF23865C), Color(0xFF145E42)], begin: Alignment.topLeft, end: Alignment.bottomRight)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [const Expanded(child: Text('YOUR ADVENTURE LEVEL', style: TextStyle(color: Colors.white70, fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800))), Text('LEVEL $level', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900))]),
             const SizedBox(height: 9), const Text('Every small win\nadds up.', style: TextStyle(color: Colors.white, fontSize: 26, height: 1.15, fontWeight: FontWeight.w800)),
             const SizedBox(height: 17), ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: levelXp / 100, minHeight: 8, backgroundColor: Colors.white24, color: const Color(0xFFFFD28A))),
@@ -94,6 +97,17 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               Text('Track routines, streaks and weekly goals', style: TextStyle(fontSize: 10, color: AppColors.muted)),
             ])),
             const Icon(Icons.chevron_right, color: AppColors.muted),
+          ]))),
+          const SizedBox(height: 10),
+          GestureDetector(onTap: () => _open(const RewardsDashboardScreen()), child: DashboardCard(child: Row(children: [
+            const Text('🏆', style: TextStyle(fontSize: 28)),
+            const SizedBox(width: 12),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Rewards & achievements', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              SizedBox(height: 3),
+              Text('Explore XP, levels, badges and milestones', style: TextStyle(fontSize: 10, color: AppColors.muted)),
+            ])),
+            const Text('›', style: TextStyle(fontSize: 25, color: AppColors.green)),
           ]))),
           const SizedBox(height: 20),
           SectionHeading('Recent wins', action: 'View summary', onTap: () => _open(const DailySummaryScreen())),
