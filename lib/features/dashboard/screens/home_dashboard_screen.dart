@@ -3,6 +3,8 @@ import '../../../core/storage/onboarding_storage.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/daily_quest.dart';
 import '../services/dashboard_storage.dart';
+import '../../quests/models/quest.dart' as managed;
+import '../../quests/services/quest_storage.dart';
 import '../widgets/dashboard_components.dart';
 import 'daily_progress_details_screen.dart';
 import 'daily_challenge_details_screen.dart';
@@ -24,12 +26,15 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   @override void initState() { super.initState(); _load(); }
   Future<void> _load() async {
     final profile = await OnboardingStorage.readProfile();
-    final quests = await DashboardStorage.getQuests();
+    final allManaged = await QuestStorage.getAll();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final quests = allManaged.where((q) => q.status != managed.QuestStatus.missed && q.dueDate.year == today.year && q.dueDate.month == today.month && q.dueDate.day == today.day).map((q) => DailyQuest(id: q.id, title: q.title, category: q.category, emoji: q.icon, isCompleted: q.status == managed.QuestStatus.completed, xp: q.xp)).toList();
     final xp = await DashboardStorage.getTotalXp(); final streak = await DashboardStorage.getStreak();
     if (!mounted) return;
     setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _loading = false; });
   }
-  Future<void> _toggle(DailyQuest quest) async { await DashboardStorage.toggleQuest(quest.id); await _load(); }
+  Future<void> _toggle(DailyQuest quest) async { if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } await _load(); }
   Future<void> _open(Widget page) async { await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)); await _load(); }
   String get _date { final d = DateTime.now(); const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; return '${days[d.weekday-1]}, ${months[d.month-1]} ${d.day}'; }
 
