@@ -22,6 +22,14 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Existing Phase 2 daily quests are migrated into the quest manager on first open.
 - Quest and completion history are stored locally using SharedPreferences.
 
+## Phase 4 – Habit and daily challenge system
+- Separate habit tracking with seeded examples for hydration, reading, movement and mindfulness.
+- Create, edit, view and delete habits with category, weekly target, icon, notes and preferred reminder time.
+- Daily habit check-ins saved locally, with completed-day calendar, current/best streaks and 30-day completion statistics.
+- Daily and weekly challenges with live progress, one-time reward claiming per challenge period and XP rewards added to the existing player XP balance.
+- Convert an individual habit into a recurring daily quest when desired.
+- Habit data, check-in history and challenge rewards are stored locally using SharedPreferences.
+
 ## Offline-first
 No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
 
@@ -34,7 +42,8 @@ No backend, API, Firebase, account or runtime network dependency is required. On
 - lib/features/onboarding: onboarding flow and individual screens.
 - lib/features/dashboard: dashboard models, local services, widgets and individual screens.
 - lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
+- lib/features/habits: habit and challenge models, local storage, dashboard, forms, details, calendar, streaks, statistics and challenge flows.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
-Habits, expanded challenges and rewards, calendar, analytics and advanced profile features are planned for later phases.
+Expanded rewards, broader analytics and advanced profile features are planned for later phases.
