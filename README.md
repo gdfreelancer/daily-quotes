@@ -57,7 +57,7 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Light accent theme selection and quest card spacing preferences.
 - Custom quest categories, default reminder preference and reminder advance-notice preference.
 - Daily quest target, default custom quest XP and personal streak milestone settings.
-- Notification preference management; actual scheduled notification delivery remains a future feature.
+- Notification preference management; scheduled local quest and habit reminders are implemented in Phase 8.
 - General settings and saved language preference (English, Hindi or Gujarati); full interface translation is not yet included.
 - Local JSON data export by copy-to-clipboard and JSON import/restore.
 - About, privacy, feedback-copy and rate-app information screens.
