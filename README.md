@@ -63,8 +63,18 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - About, privacy, feedback-copy and rate-app information screens.
 - Settings are stored locally using SharedPreferences. No backend, account, cloud sync or additional packages.
 
+## Phase 8 – Offline functionality, testing and optimization
+- Added a versioned SQLite database for local quest, habit, XP, completion and streak data, with automatic one-time migration from existing SharedPreferences records.
+- Added unique XP event IDs and transactional reward recording to prevent duplicate quest, challenge and achievement rewards.
+- Added local calendar-date helpers for recurrence and daily date keys.
+- Added scheduled local quest reminders, Android notification permission requests, reminder reconciliation at app startup and cancellation when quests are completed, missed or deleted.
+- Added JSON backup/restore for both SharedPreferences settings and SQLite-backed app data; version 1 backups remain importable.
+- Added automated progression and quest serialization tests.
+- Added a manual-only Android release workflow for dependency installation, analysis, tests, release APK build and artifact upload.
+- Core functionality remains available without an internet connection.
+
 ## Offline-first
-No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
+No backend, API, Firebase, account or runtime network dependency is required. Profile and app preferences remain in SharedPreferences; quest, habit, XP and history records are migrated to and stored in SQLite. Local reminders use the device notification scheduler.
 
 ## Run locally
     flutter pub get
