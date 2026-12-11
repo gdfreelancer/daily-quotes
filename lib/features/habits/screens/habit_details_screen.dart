@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../quests/models/quest.dart' as quest;
+import '../../quests/services/quest_storage.dart';
+import '../models/habit.dart';
+import '../services/habit_storage.dart';
+import '../widgets/habit_widgets.dart';
+import 'habit_form_screen.dart';
+import 'habit_calendar_screen.dart';
+import 'habit_streak_screen.dart';
+import 'habit_statistics_screen.dart';
+class HabitDetailsScreen extends StatefulWidget{const HabitDetailsScreen({super.key,required this.habit});final Habit habit;@override State<HabitDetailsScreen> createState()=>_HabitDetailsScreenState();}
+class _HabitDetailsScreenState extends State<HabitDetailsScreen>{late Habit h;int streak=0,best=0;double rate=0;bool done=false;@override void initState(){super.initState();h=widget.habit;_load();}
+Future<void> _load()async{final s=await HabitStorage.streak(h.id),b=await HabitStorage.bestStreak(h.id),r=await HabitStorage.completionRate(h.id),d=await HabitStorage.isDone(h.id);if(mounted)setState((){streak=s;best=b;rate=r;done=d;});}
+Future<void> _open(Widget p)async{await Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>p));if(mounted)_load();}
+Future<void> _convert()async{final n=DateTime.now(),today=DateTime(n.year,n.month,n.day);await QuestStorage.add(quest.Quest(id:'habit_${h.id}_${n.microsecondsSinceEpoch}',title:h.title,description:h.description,category:h.category,difficulty:'Easy',xp:15,startDate:today,dueDate:today,repeat:'Daily',icon:h.emoji,notes:'Created from habit tracker.'));if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Daily recurring quest created.')));}
+Future<void> _delete()async{final ok=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:const Text('Delete habit?'),content:const Text('This removes the habit from your list.'),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:const Text('Cancel')),TextButton(onPressed:()=>Navigator.pop(c,true),child:const Text('Delete'))]));if(ok==true&&mounted){await HabitStorage.deleteHabit(h.id);Navigator.pop(context);}}
+@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Habit details'),actions:[IconButton(onPressed:()=>_open(HabitFormScreen(habit:h)),icon:const Icon(Icons.edit_outlined))]),body:ListView(padding:const EdgeInsets.all(20),children:[HabitCard(child:Column(children:[Text(h.emoji,style:const TextStyle(fontSize:48)),const SizedBox(height:10),Text(h.title,textAlign:TextAlign.center,style:const TextStyle(fontSize:21,fontWeight:FontWeight.w900)),Text(h.description.isEmpty?h.category:h.description,style:const TextStyle(color:AppColors.muted)),const SizedBox(height:15),FilledButton(onPressed:()async{await HabitStorage.toggle(h.id);await _load();},style:FilledButton.styleFrom(backgroundColor:AppColors.green),child:Text(done?'Undo today\'s check-in':'Mark done today'))])),const SizedBox(height:12),Row(children:[_metric('🔥','$streak','Current'),const SizedBox(width:8),_metric('🏅','$best','Best'),const SizedBox(width:8),_metric('📈','${(rate*100).round()}%','30-day rate')]),const SizedBox(height:20),const HabitSectionTitle('Habit tools'),_link('📅','Calendar',()=>_open(HabitCalendarScreen(habit:h))),_link('🔥','Streak details',()=>_open(HabitStreakScreen(habit:h))),_link('📊','Statistics',()=>_open(HabitStatisticsScreen(habit:h))),const SizedBox(height:12),OutlinedButton.icon(onPressed:_convert,icon:const Icon(Icons.repeat),label:const Text('Create recurring daily quest')),TextButton(onPressed:_delete,style:TextButton.styleFrom(foregroundColor:Colors.red),child:const Text('Delete habit'))]));
+Widget _metric(String e,String v,String l)=>Expanded(child:HabitCard(child:Column(children:[Text(e,style:const TextStyle(fontSize:20)),Text(v,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900)),Text(l,style:const TextStyle(fontSize:9,color:AppColors.muted))])));
+Widget _link(String e,String t,VoidCallback f)=>Padding(padding:const EdgeInsets.only(bottom:8),child:HabitCard(child:InkWell(onTap:f,child:Row(children:[Text(e,style:const TextStyle(fontSize:22)),const SizedBox(width:12),Expanded(child:Text(t,style:const TextStyle(fontWeight:FontWeight.w800))),const Icon(Icons.chevron_right)]))));
+}
