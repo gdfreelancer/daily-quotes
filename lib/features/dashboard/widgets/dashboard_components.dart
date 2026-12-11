@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../settings/services/settings_storage.dart';
 
 class DashboardCard extends StatelessWidget {
   const DashboardCard({super.key, required this.child, this.padding = const EdgeInsets.all(18)});
   final Widget child; final EdgeInsets padding;
-  @override Widget build(BuildContext context) => Container(width: double.infinity, padding: padding,
-    decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(22), border: Border.all(color: AppColors.border)),
-    child: child);
+  @override Widget build(BuildContext context) => FutureBuilder<String>(future: SettingsStorage.cardStyle(), builder: (context, snapshot) { final style=snapshot.data??'comfortable'; final inset=style=='compact'?padding*0.8:style=='spacious'?padding*1.2:padding; final radius=style=='compact'?17.0:style=='spacious'?27.0:22.0; return Container(width: double.infinity, padding: inset, decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(radius), border: Border.all(color: AppColors.border)), child: child); });
 }
 
 class SectionHeading extends StatelessWidget {
