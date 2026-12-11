@@ -30,6 +30,15 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Convert an individual habit into a recurring daily quest when desired.
 - Habit data, check-in history and challenge rewards are stored locally using SharedPreferences.
 
+## Phase 5 – XP, levels, rewards and achievements
+- Unified local XP ledger for quest completions, challenge rewards and achievement rewards.
+- Difficulty-based quest XP defaults: Easy 10, Medium 25, Hard 50 and Epic 100; custom quest XP remains configurable from 1 to 1,000.
+- Player levels use 100 XP per level, with rank milestones: Beginner (1), Explorer (5), Adventurer (10), Champion (20), Master (30), Legend (50) and Grandmaster (100).
+- Level progress, level details and level-up celebration.
+- Seven locally evaluated achievements: First Step, Early Bird, Consistent, Dedicated, Quest Master, Perfect Week and Legend.
+- Rewards dashboard, XP history, achievement details, unlocked/locked achievements, badge collection and reward history.
+- All XP, unlocks and reward history are stored locally with SharedPreferences.
+
 ## Offline-first
 No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
 
@@ -43,7 +52,8 @@ No backend, API, Firebase, account or runtime network dependency is required. On
 - lib/features/dashboard: dashboard models, local services, widgets and individual screens.
 - lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
 - lib/features/habits: habit and challenge models, local storage, dashboard, forms, details, calendar, streaks, statistics and challenge flows.
+- lib/features/rewards: XP ledger, level progression, achievement evaluation, badge collection and reward history.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
-Expanded rewards, broader analytics and advanced profile features are planned for later phases.
+Broader analytics and advanced profile features are planned for later phases.
