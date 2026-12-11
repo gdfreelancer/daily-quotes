@@ -9,7 +9,7 @@ class ProgressAnalyticsScreen extends StatelessWidget{
  final now=DateTime.now();final start=DateTime(now.year,now.month,now.day).subtract(const Duration(days:29));final activities=data.activitiesBetween(start,now);final xp=data.xpBetween(start,now);
  return ListView(padding:const EdgeInsets.all(20),children:[
   AnalyticsCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('PROGRESS ANALYTICS',style:TextStyle(fontSize:10,letterSpacing:1.3,color:AppColors.muted,fontWeight:FontWeight.w900)),const SizedBox(height:8),Text('$activities',style:const TextStyle(fontSize:32,fontWeight:FontWeight.w900)),const Text('activities in this period',style:TextStyle(color:AppColors.muted,fontSize:11)),const SizedBox(height:12),Text('+ $xp XP recorded',style:const TextStyle(color:AppColors.green,fontWeight:FontWeight.w900))])),
-  const AnalyticsSection('Your progress'),AnalyticsMetric(emoji:'📈',value:'${(activities/30).toStringAsFixed(1)}',label:'Average activities per day • last 30 days'),AnalyticsMetric(emoji:'🔥',value:'${data.bestStreak}',label:'Longest activity streak'),AnalyticsMetric(emoji:'🗓️',value:'${data.activityDays}',label:'Days with recorded activity'),const AnalyticsSection('Most productive weekday'),...analyticsWeekdayBars(data)
+  const AnalyticsSection('Your progress'),AnalyticsMetric(emoji:'📈',value:'${(activities/30).toStringAsFixed(1)}',label:'Average activities per day • last 30 days'),AnalyticsMetric(emoji:'🔥',value:'${data.bestStreak}',label:'Longest activity streak'),AnalyticsMetric(emoji:'🗓️',value:'${data.activityDays}',label:'Days with recorded activity'),const AnalyticsSection('Most productive weekday'),...analyticsWeekdayBars(data,now)
  ]);
  }));
 }
