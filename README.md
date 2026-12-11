@@ -67,7 +67,7 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Added a versioned SQLite database for local quest, habit, XP, completion and streak data, with automatic one-time migration from existing SharedPreferences records.
 - Added unique XP event IDs and transactional reward recording to prevent duplicate quest, challenge and achievement rewards.
 - Added local calendar-date helpers for recurrence and daily date keys.
-- Added scheduled local quest reminders, Android notification permission requests, reminder reconciliation at app startup and cancellation when quests are completed, missed or deleted.
+- Added scheduled local quest and daily habit reminders, Android notification permission requests, reminder reconciliation at app startup and cancellation when quests are completed, missed or deleted.
 - Added JSON backup/restore for both SharedPreferences settings and SQLite-backed app data, with native file save/pick support and clipboard fallback; version 1 backups remain importable.
 - Added automated progression, quest serialization and local calendar-date tests.
 - Added a device QA checklist for airplane mode, upgrade migration, notification lifecycle, backup/restore, duplicate rewards and performance checks.

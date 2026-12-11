@@ -33,6 +33,7 @@ These checks require an Android device. Mark each item only after verifying it o
 ### Notifications
 - [ ] Enable notifications and grant the Android notification permission.
 - [ ] Create a future quest reminder and verify it appears at the selected local device time.
+- [ ] Set a habit reminder time and verify its daily notification repeats at the selected local time.
 - [ ] Edit a reminder; verify the old schedule is replaced.
 - [ ] Complete, miss or delete a quest; verify its pending reminder is cancelled.
 - [ ] Disable notifications; verify all pending quest reminders are cancelled.

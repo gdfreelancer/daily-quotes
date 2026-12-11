@@ -4,15 +4,16 @@ import '../../../core/utils/local_date.dart';
 import '../models/habit.dart';
 import '../models/habit_challenge.dart';
 import '../../rewards/services/progression_storage.dart';
+import '../../../core/notifications/notification_service.dart';
 
 class HabitStorage {
   static const _habitsKey='habits_items_v1',_historyKey='habits_history_v1',_challengeKey='habit_challenges_v1',_claimedKey='habit_challenge_claimed_v1';
   static String dayKey([DateTime? date]) => LocalDate.key(date??DateTime.now());
   static Future<List<Habit>> getHabits() async { final p=await LocalStore.getInstance(); final raw=p.getString(_habitsKey); if(raw==null){final seeds=[Habit(id:'habit_water',title:'Drink 8 glasses of water',description:'Keep your body refreshed throughout the day.',category:'Health',emoji:'💧'),Habit(id:'habit_read',title:'Read for 20 minutes',description:'Make a little space for learning every day.',category:'Learning',emoji:'📚'),Habit(id:'habit_move',title:'Move your body',description:'A walk, stretch or workout all count.',category:'Fitness',emoji:'🏃'),Habit(id:'habit_mind',title:'Meditate for 5 minutes',category:'Wellness',emoji:'🧘')]; await _saveHabits(seeds); return seeds;} return (jsonDecode(raw) as List).map((e)=>Habit.fromMap(Map<String,Object?>.from(e as Map))).toList(); }
   static Future<void> _saveHabits(List<Habit> items) async { final p=await LocalStore.getInstance(); await p.setString(_habitsKey,jsonEncode(items.map((e)=>e.toMap()).toList())); }
-  static Future<void> addHabit(Habit h) async {final a=await getHabits();a.add(h);await _saveHabits(a);}
-  static Future<void> updateHabit(Habit h) async {final a=await getHabits();final i=a.indexWhere((e)=>e.id==h.id);if(i>=0){a[i]=h;await _saveHabits(a);}}
-  static Future<void> deleteHabit(String id) async {final a=await getHabits();a.removeWhere((e)=>e.id==id);await _saveHabits(a);}
+  static Future<void> addHabit(Habit h) async {final a=await getHabits();a.add(h);await _saveHabits(a);await NotificationService.scheduleHabit(h);}
+  static Future<void> updateHabit(Habit h) async {final a=await getHabits();final i=a.indexWhere((e)=>e.id==h.id);if(i>=0){a[i]=h;await _saveHabits(a);await NotificationService.scheduleHabit(h);}}
+  static Future<void> deleteHabit(String id) async {final a=await getHabits();a.removeWhere((e)=>e.id==id);await _saveHabits(a);await NotificationService.cancelHabit(id);}
   static Future<Map<String,dynamic>> _history() async {final p=await LocalStore.getInstance();return Map<String,dynamic>.from(jsonDecode(p.getString(_historyKey)??'{}') as Map);}
   static Future<void> _saveHistory(Map<String,dynamic> h) async {final p=await LocalStore.getInstance();await p.setString(_historyKey,jsonEncode(h));}
   static Future<bool> isDone(String id,[DateTime? date]) async {final h=await _history();return (h[dayKey(date)] as List? ?? []).contains(id);}
