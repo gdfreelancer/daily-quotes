@@ -18,7 +18,7 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - All, Today, Upcoming, Completed and Missed quest views.
 - Create, edit, view and delete quests with title, description, category, difficulty, XP reward, start/due dates, reminder preference/time, repeat schedule, icon, colour and notes.
 - Quest completion confirmation and celebration, XP rewards and completion history.
-- Daily, weekdays, weekly and monthly recurring quests advance to their next occurrence after completion.
+- Daily, weekdays, weekly, monthly and custom-interval recurring quests advance to their next occurrence after completion.
 - Existing Phase 2 daily quests are migrated into the quest manager on first open.
 - Quest and completion history are stored locally using SharedPreferences.
 
