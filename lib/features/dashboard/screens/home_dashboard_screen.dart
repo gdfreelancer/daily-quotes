@@ -31,6 +31,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   Future<void> _load() async {
     final profile = await OnboardingStorage.readProfile();
     final allManaged = await QuestStorage.getAll();
+    await ProgressionStorage.unlockedIds();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final quests = allManaged.where((q) => q.status != managed.QuestStatus.missed && !DateTime(q.startDate.year, q.startDate.month, q.startDate.day).isAfter(today) && !DateTime(q.dueDate.year, q.dueDate.month, q.dueDate.day).isBefore(today)).map((q) => DailyQuest(id: q.id, title: q.title, category: q.category, emoji: q.icon, isCompleted: q.status == managed.QuestStatus.completed, xp: q.xp)).toList();
@@ -38,7 +39,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     if (!mounted) return;
     setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _loading = false; });
   }
-  Future<void> _toggle(DailyQuest quest) async { final before=await ProgressionStorage.totalXp(); if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } final after=await ProgressionStorage.totalXp(); await _load(); if(after>before&&ProgressionStorage.levelForXp(after)>ProgressionStorage.levelForXp(before)&&mounted){await _open(LevelUpScreen(level:ProgressionStorage.levelForXp(after)));} }
+  Future<void> _toggle(DailyQuest quest) async { final before=await ProgressionStorage.totalXp(); if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } await _load(); final after=await ProgressionStorage.totalXp(); if(after>before&&ProgressionStorage.levelForXp(after)>ProgressionStorage.levelForXp(before)&&mounted){await _open(LevelUpScreen(level:ProgressionStorage.levelForXp(after)));} }
   Future<void> _open(Widget page) async { await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)); await _load(); }
   String get _date { final d = DateTime.now(); const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; return '${days[d.weekday-1]}, ${months[d.month-1]} ${d.day}'; }
 
