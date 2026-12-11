@@ -12,7 +12,7 @@ class NotificationService {
   static Future<void> initialize() async {
     if(_initialized)return;
     tzdata.initializeTimeZones();
-    try{final zone=await FlutterTimezone.getLocalTimezone();tz.setLocalLocation(tz.getLocation(zone.identifier));}catch(_){tz.setLocalLocation(tz.getLocation('UTC'));}
+    try{final String zone=await FlutterTimezone.getLocalTimezone();tz.setLocalLocation(tz.getLocation(zone));}catch(_){tz.setLocalLocation(tz.getLocation('UTC'));}
     await _plugin.initialize(const InitializationSettings(android:AndroidInitializationSettings('@mipmap/ic_launcher')));
     _initialized=true;
   }
