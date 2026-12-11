@@ -58,8 +58,8 @@ class _HabitCalendarScreenState extends State<HabitCalendarScreen> {
             fontWeight: isDone || isMissed ? FontWeight.w900 : FontWeight.w500,
             color: isDone ? AppColors.green : isMissed ? AppColors.orange : AppColors.ink,
           )),
-          if (isDone) const Icon(Icons.check_circle, size: 10, color: AppColors.green)
-          else if (isMissed) const Icon(Icons.remove_circle, size: 10, color: AppColors.orange),
+          if (isDone) const Text('✓', style: TextStyle(fontSize: 10, color: AppColors.green))
+          else if (isMissed) const Text('–', style: TextStyle(fontSize: 10, color: AppColors.orange)),
         ]),
       ));
     }
@@ -71,9 +71,9 @@ class _HabitCalendarScreenState extends State<HabitCalendarScreen> {
         children: [
           HabitCard(child: Column(children: [
             Row(children: [
-              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month - 1)), icon: const Icon(Icons.chevron_left)),
+              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month - 1)), icon: const Text('‹', style: TextStyle(fontSize: 28))),
               Expanded(child: Text('${month.year} • ${month.month.toString().padLeft(2, '0')}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
-              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month + 1)), icon: const Icon(Icons.chevron_right)),
+              IconButton(onPressed: () => setState(() => month = DateTime(month.year, month.month + 1)), icon: const Text('›', style: TextStyle(fontSize: 28))),
             ]),
             const SizedBox(height: 12),
             Row(children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) =>
@@ -91,11 +91,11 @@ class _HabitCalendarScreenState extends State<HabitCalendarScreen> {
           ])),
           const SizedBox(height: 12),
           const Row(children: [
-            Icon(Icons.check_circle, size: 11, color: AppColors.green),
+            Text('✓', style: TextStyle(fontSize: 11, color: AppColors.green)),
             SizedBox(width: 5),
             Text('Completed', style: TextStyle(fontSize: 10, color: AppColors.muted)),
             SizedBox(width: 14),
-            Icon(Icons.remove_circle, size: 11, color: AppColors.orange),
+            Text('–', style: TextStyle(fontSize: 11, color: AppColors.orange)),
             SizedBox(width: 5),
             Text('Missed', style: TextStyle(fontSize: 10, color: AppColors.muted)),
           ]),
