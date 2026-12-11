@@ -13,8 +13,9 @@ Future<void> main() async {
   await NotificationService.initialize();
   await QuestStorage.markOverdueAsMissed();
   final quests = await QuestStorage.getAll();
-  final habits = await HabitStorage.reminderEligibleHabits();
-  await NotificationService.reconcileReminders(quests, habits);
+  final habits = await HabitStorage.getHabits();
+  final completedHabits = await HabitStorage.completedTodayIds();
+  await NotificationService.reconcileReminders(quests, habits, completedHabitIds: completedHabits);
   final preferences = await SettingsStorage.read();
   const colors = {'green': Color(0xFF21865B), 'blue': Color(0xFF3478C8), 'purple': Color(0xFF7956B8), 'orange': Color(0xFFDA8738), 'teal': Color(0xFF218F91)};
   AppTheme.setAccent(colors[preferences['accent'] as String] ?? AppColors.green);

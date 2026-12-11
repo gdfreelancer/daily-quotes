@@ -54,10 +54,10 @@ class NotificationService {
   }
   static Future<void> cancelQuest(String id) async {await initialize();await _plugin.cancel(_id(id));}
   static Future<void> cancelHabit(String id) async {await initialize();await _plugin.cancel(_id('habit_$id'));}
-  static Future<void> reconcileReminders(List<Quest> quests,List<Habit> habits) async {
+  static Future<void> reconcileReminders(List<Quest> quests,List<Habit> habits,{Set<String> completedHabitIds=const {}}) async {
     await initialize();await _plugin.cancelAll();
     final prefs=await SharedPreferences.getInstance();if(prefs.getBool('notifications_enabled')!=true)return;
     for(final quest in quests){await scheduleQuest(quest);}
-    for(final habit in habits){await scheduleHabit(habit);}
+    for(final habit in habits){await scheduleHabit(habit,skipToday:completedHabitIds.contains(habit.id));}
   }
 }
