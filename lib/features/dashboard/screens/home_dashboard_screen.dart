@@ -19,19 +19,21 @@ import '../../rewards/services/progression_storage.dart';
 import '../../analytics/screens/analytics_dashboard_screen.dart';
 import '../../settings/screens/player_profile_screen.dart';
 import '../../settings/screens/settings_dashboard_screen.dart';
+import '../../settings/services/settings_storage.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
   @override State<HomeDashboardScreen> createState() => _HomeDashboardScreenState();
 }
 class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
-  List<DailyQuest> _quests = []; String _name = 'Adventurer'; String _avatar = '🧭'; int _xp = 0; int _streak = 0; bool _loading = true;
+  List<DailyQuest> _quests = []; String _name = 'Adventurer'; String _avatar = '🧭'; int _xp = 0; int _streak = 0; int _dailyGoal = 3; int _streakGoal = 7; bool _loading = true;
   int get _done => _quests.where((q) => q.isCompleted).length;
   double get _progress => _quests.isEmpty ? 0 : _done / _quests.length;
 
   @override void initState() { super.initState(); _load(); }
   Future<void> _load() async {
     final profile = await OnboardingStorage.readProfile();
+    final preferences = await SettingsStorage.read();
     final allManaged = await QuestStorage.getAll();
     await ProgressionStorage.xpHistory();
     await ProgressionStorage.unlockedIds();
@@ -40,7 +42,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final quests = allManaged.where((q) => q.status != managed.QuestStatus.missed && !DateTime(q.startDate.year, q.startDate.month, q.startDate.day).isAfter(today) && !DateTime(q.dueDate.year, q.dueDate.month, q.dueDate.day).isBefore(today)).map((q) => DailyQuest(id: q.id, title: q.title, category: q.category, emoji: q.icon, isCompleted: q.status == managed.QuestStatus.completed, xp: q.xp)).toList();
     final xp = await DashboardStorage.getTotalXp(); final streak = await DashboardStorage.getStreak();
     if (!mounted) return;
-    setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _loading = false; });
+    setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _dailyGoal = preferences['dailyGoal'] as int; _streakGoal = preferences['streakGoal'] as int; _loading = false; });
   }
   Future<void> _toggle(DailyQuest quest) async { final before=await ProgressionStorage.totalXp(); if (quest.isCompleted) { await QuestStorage.restore(quest.id); } else { await QuestStorage.complete(quest.id); } await _load(); final after=await ProgressionStorage.totalXp(); if(after>before&&ProgressionStorage.levelForXp(after)>ProgressionStorage.levelForXp(before)&&mounted){await _open(LevelUpScreen(level:ProgressionStorage.levelForXp(after)));} }
   Future<void> _open(Widget page) async { await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)); await _load(); }
@@ -79,6 +81,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           ]))),
           const SizedBox(height: 22),
           SectionHeading('Your daily quests', action: 'Manage all', onTap: () => _open(const QuestManagementScreen())),
+          Text('Daily target: $_dailyGoal quests', style: const TextStyle(color: AppColors.muted, fontSize: 11)),
           const SizedBox(height: 8),
           ..._quests.take(3).map((q) => Padding(padding: const EdgeInsets.only(bottom: 9), child: DashboardCard(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13), child: Row(children: [
             Text(q.emoji, style: const TextStyle(fontSize: 25)), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -90,7 +93,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           OutlinedButton(onPressed: () => _open(const QuestFormScreen()), child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('＋', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)), SizedBox(width: 8), Text('Add a quest')]), style: OutlinedButton.styleFrom(foregroundColor: AppColors.green, side: const BorderSide(color: AppColors.green), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))), 
           const SizedBox(height: 20),
           Row(children: [
-            Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('🔥', style: TextStyle(fontSize: 25)), const SizedBox(height: 8), Text('$_streak day streak', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), const SizedBox(height: 3), const Text('Keep showing up', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
+            Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('🔥', style: TextStyle(fontSize: 25)), const SizedBox(height: 8), Text('$_streak day streak', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), const SizedBox(height: 3), const Text('Goal: $_streakGoal consecutive days', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
             const SizedBox(width: 12), Expanded(child: GestureDetector(onTap: () => _open(const ChallengeDashboardScreen()), child: DashboardCard(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('🌟', style: TextStyle(fontSize: 25)), SizedBox(height: 8), Text('Daily challenge', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), SizedBox(height: 3), Text('Try something extra', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
           ]),
           const SizedBox(height: 18),
