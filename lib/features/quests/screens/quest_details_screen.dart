@@ -1,0 +1,15 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
+import '../models/quest.dart';
+import '../services/quest_storage.dart';
+import '../widgets/quest_widgets.dart';
+import 'quest_form_screen.dart';
+class QuestDetailsScreen extends StatefulWidget{const QuestDetailsScreen({super.key,required this.quest});final Quest quest;@override State<QuestDetailsScreen> createState()=>_QuestDetailsScreenState();}
+class _QuestDetailsScreenState extends State<QuestDetailsScreen>{late Quest q;@override void initState(){super.initState();q=widget.quest;}
+String _date(DateTime d)=>d.day.toString()+'/'+d.month.toString()+'/'+d.year.toString();
+Future<void> _edit()async{await Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>QuestFormScreen(quest:q)));final all=await QuestStorage.getAll();final m=all.where((e)=>e.id==q.id);if(m.isNotEmpty&&mounted)setState(()=>q=m.first);}
+@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Quest details'),actions:[TextButton(onPressed:_edit,child:const Text('Edit')),IconButton(onPressed:_delete,icon:const Text('⌫'))]),body:ListView(padding:const EdgeInsets.all(18),children:[QuestPanel(child:Column(children:[Text(q.icon,style:const TextStyle(fontSize:54)),Text(q.title,textAlign:TextAlign.center,style:const TextStyle(fontSize:23,fontWeight:FontWeight.w900)),Text(q.category+' · '+q.difficulty,style:const TextStyle(color:AppColors.muted)),Text('+ '+q.xp.toString()+' XP',style:const TextStyle(fontSize:20,color:AppColors.green,fontWeight:FontWeight.w900))])),const SizedBox(height:12),QuestPanel(child:Column(children:[_line('Status',q.status.name.toUpperCase()),_line('Start date',_date(q.startDate)),_line('Due date',_date(q.dueDate)),_line('Repeat',q.repeat),_line('Reminder',q.reminderEnabled?q.reminderTime:'Off'),if(q.description.isNotEmpty)_line('Description',q.description),if(q.notes.isNotEmpty)_line('Notes',q.notes)])),if(q.status==QuestStatus.active)Padding(padding:const EdgeInsets.only(top:18),child:FilledButton(onPressed:_complete,style:FilledButton.styleFrom(backgroundColor:AppColors.green),child:const Text('Mark as complete')))]));
+Widget _line(String a,String b)=>ListTile(dense:true,title:Text(a,style:const TextStyle(color:AppColors.muted,fontSize:12)),subtitle:Text(b,style:const TextStyle(fontWeight:FontWeight.w700)));
+Future<void> _complete()async{await QuestStorage.complete(q.id);if(mounted)Navigator.pop(context);}
+Future<void> _delete()async{final yes=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:const Text('Delete quest?'),content:const Text('This cannot be undone.'),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:const Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(c,true),child:const Text('Delete'))]));if(yes==true){await QuestStorage.delete(q.id);if(mounted)Navigator.pop(context);}}
+}
