@@ -4,7 +4,7 @@ import '../models/habit.dart';
 import '../models/habit_challenge.dart';
 
 class HabitStorage {
-  static const _habitsKey='habits_items_v1',_historyKey='habits_history_v1',_challengeKey='habit_challenges_v1',_challengeProgressKey='habit_challenge_progress_v1',_claimedKey='habit_challenge_claimed_v1';
+  static const _habitsKey='habits_items_v1',_historyKey='habits_history_v1',_challengeKey='habit_challenges_v1',_claimedKey='habit_challenge_claimed_v1';
   static String dayKey([DateTime? date]) { final d=date??DateTime.now(); return '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}'; }
   static Future<List<Habit>> getHabits() async { final p=await SharedPreferences.getInstance(); final raw=p.getString(_habitsKey); if(raw==null){final seeds=[Habit(id:'habit_water',title:'Drink 8 glasses of water',description:'Keep your body refreshed throughout the day.',category:'Health',emoji:'💧'),Habit(id:'habit_read',title:'Read for 20 minutes',description:'Make a little space for learning every day.',category:'Learning',emoji:'📚'),Habit(id:'habit_move',title:'Move your body',description:'A walk, stretch or workout all count.',category:'Fitness',emoji:'🏃'),Habit(id:'habit_mind',title:'Meditate for 5 minutes',category:'Wellness',emoji:'🧘')]; await _saveHabits(seeds); return seeds;} return (jsonDecode(raw) as List).map((e)=>Habit.fromMap(Map<String,Object?>.from(e as Map))).toList(); }
   static Future<void> _saveHabits(List<Habit> items) async { final p=await SharedPreferences.getInstance(); await p.setString(_habitsKey,jsonEncode(items.map((e)=>e.toMap()).toList())); }
