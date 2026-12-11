@@ -29,7 +29,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final allManaged = await QuestStorage.getAll();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final quests = allManaged.where((q) => q.status != managed.QuestStatus.missed && q.dueDate.year == today.year && q.dueDate.month == today.month && q.dueDate.day == today.day).map((q) => DailyQuest(id: q.id, title: q.title, category: q.category, emoji: q.icon, isCompleted: q.status == managed.QuestStatus.completed, xp: q.xp)).toList();
+    final quests = allManaged.where((q) => q.status != managed.QuestStatus.missed && !DateTime(q.startDate.year, q.startDate.month, q.startDate.day).isAfter(today) && !DateTime(q.dueDate.year, q.dueDate.month, q.dueDate.day).isBefore(today)).map((q) => DailyQuest(id: q.id, title: q.title, category: q.category, emoji: q.icon, isCompleted: q.status == managed.QuestStatus.completed, xp: q.xp)).toList();
     final xp = await DashboardStorage.getTotalXp(); final streak = await DashboardStorage.getStreak();
     if (!mounted) return;
     setState(() { _name = profile['name'] as String; _avatar = profile['avatar'] as String; _quests = quests; _xp = xp; _streak = streak; _loading = false; });
