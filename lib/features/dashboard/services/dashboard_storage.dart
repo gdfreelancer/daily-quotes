@@ -66,8 +66,7 @@ class DashboardStorage {
     quests[index] = quests[index].copyWith(isCompleted: !wasCompleted);
     await _save(quests);
     final p = await LocalStore.getInstance();
-    final current = p.getInt(_xpKey) ?? 0;
-    await p.setInt(_xpKey, (current + (wasCompleted ? -quests[index].xp : quests[index].xp)).clamp(0, 1 << 30).toInt());
+    await p.recordXpEvent(eventId:wasCompleted?'dashboard_undo_${id}_${_today()}':'dashboard_${id}_${_today()}',amount:wasCompleted?-quests[index].xp:quests[index].xp,source:wasCompleted?'Undo':'Quest',description:quests[index].title);
     if (!wasCompleted && quests.every((e) => e.isCompleted)) {
       final today = _today();
       if (p.getString(_streakDayKey) != today) {
