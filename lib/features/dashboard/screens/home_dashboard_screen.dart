@@ -16,6 +16,7 @@ import '../../habits/screens/challenge_dashboard_screen.dart';
 import '../../rewards/screens/rewards_dashboard_screen.dart';
 import '../../rewards/screens/level_up_screen.dart';
 import '../../rewards/services/progression_storage.dart';
+import '../../analytics/screens/analytics_dashboard_screen.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -98,6 +99,17 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               Text('Track routines, streaks and weekly goals', style: TextStyle(fontSize: 10, color: AppColors.muted)),
             ])),
             const Icon(Icons.chevron_right, color: AppColors.muted),
+          ]))),
+          const SizedBox(height: 10),
+          GestureDetector(onTap: () => _open(const AnalyticsDashboardScreen()), child: DashboardCard(child: Row(children: [
+            const Text('📊', style: TextStyle(fontSize: 28)),
+            const SizedBox(width: 12),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Progress & analytics', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              SizedBox(height: 3),
+              Text('Explore your calendar, trends and activity insights', style: TextStyle(fontSize: 10, color: AppColors.muted)),
+            ])),
+            const Text('›', style: TextStyle(fontSize: 25, color: AppColors.green)),
           ]))),
           const SizedBox(height: 10),
           GestureDetector(onTap: () => _open(const RewardsDashboardScreen()), child: DashboardCard(child: Row(children: [
