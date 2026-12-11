@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../quests/models/quest.dart';
 import '../../quests/services/quest_storage.dart';
 import '../../habits/models/habit.dart';
