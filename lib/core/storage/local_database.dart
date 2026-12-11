@@ -10,7 +10,7 @@ class LocalDatabase {
   Future<Database> get database async {
     if (_database != null) return _database!;
     final root = await getDatabasesPath();
-    _database = await openDatabase(path.join(root,'daily_quests_v1.db'),version:1,onCreate:(db,version) async {
+    _database = await openDatabase(path.join(root,'daily_quests_v1.db'),version:1,onConfigure:(db) async { await db.execute('PRAGMA journal_mode = WAL'); await db.execute('PRAGMA synchronous = NORMAL'); },onCreate:(db,version) async {
       await db.execute('CREATE TABLE local_values (key TEXT PRIMARY KEY, type TEXT NOT NULL, value TEXT NOT NULL)');
       await db.execute('CREATE TABLE xp_events (event_id TEXT PRIMARY KEY, created_at TEXT NOT NULL)');
     });
