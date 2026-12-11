@@ -50,7 +50,8 @@ class AnalyticsStorage {
   static Future<AnalyticsSnapshot> load() async {
     await QuestStorage.markOverdueAsMissed();
     final quests=await QuestStorage.getAll();
-    final questHistory=await QuestStorage.history();\n    final questEvents=await QuestStorage.events();
+    final questHistory=await QuestStorage.history();
+    final questEvents=await QuestStorage.events();
     final habits=await HabitStorage.getHabits();
     final dates=<String,List<DateTime>>{};
     final dailyHabits=<String,int>{};
