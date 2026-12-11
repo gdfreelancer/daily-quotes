@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const ink = Color(0xFF17231F);
@@ -15,16 +14,41 @@ class AppColors {
 
 class AppTheme {
   static ThemeData get light {
-    final base = ThemeData(useMaterial3: true, scaffoldBackgroundColor: AppColors.canvas,
-      colorScheme: ColorScheme.fromSeed(seedColor: AppColors.green, brightness: Brightness.light, surface: AppColors.card));
+    final base = ThemeData(
+      useMaterial3: true,
+      fontFamily: 'sans-serif',
+      scaffoldBackgroundColor: AppColors.canvas,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.green,
+        brightness: Brightness.light,
+        surface: AppColors.card,
+      ),
+    );
     return base.copyWith(
-      textTheme: GoogleFonts.manropeTextTheme(base.textTheme).apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
-      appBarTheme: const AppBarTheme(backgroundColor: AppColors.canvas, foregroundColor: AppColors.ink, elevation: 0),
-      inputDecorationTheme: InputDecorationTheme(filled: true, fillColor: AppColors.card,
-        hintStyle: const TextStyle(color: AppColors.muted), contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.border)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.border)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.green, width: 1.5))),
+      textTheme: base.textTheme.apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.canvas,
+        foregroundColor: AppColors.ink,
+        elevation: 0,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.card,
+        hintStyle: const TextStyle(color: AppColors.muted),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.green, width: 1.5),
+        ),
+      ),
     );
   }
 }
