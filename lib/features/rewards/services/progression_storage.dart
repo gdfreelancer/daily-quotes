@@ -57,7 +57,15 @@ class ProgressionStorage {
     if (amount <= 0) return;
     final p = await SharedPreferences.getInstance();
     final now = DateTime.now();
-    await p.setInt(xpKey, (p.getInt(xpKey) ?? 0) + amount);
+    final oldXp = p.getInt(xpKey) ?? 0;
+    final newXp = oldXp + amount;
+    await p.setInt(xpKey, newXp);
+    final oldLevel = levelForXp(oldXp);
+    final newLevel = levelForXp(newXp);
+    if (newLevel > oldLevel) {
+      final rank = milestoneFor(newLevel);
+      await _rewardEvent('level', rank != null && rank.level == newLevel ? rank.title : 'Level $newLevel', rank?.emoji ?? '⬆️', 0);
+    }
     final history = List<Map<String,Object?>>.from((jsonDecode(p.getString(_xpHistoryKey) ?? '[]') as List).map((e)=>Map<String,Object?>.from(e as Map)));
     history.insert(0, {'id':now.microsecondsSinceEpoch.toString(),'amount':amount,'source':source,'description':description,'date':now.toIso8601String()});
     await p.setString(_xpHistoryKey,jsonEncode(history.take(1000).toList()));
@@ -65,7 +73,14 @@ class ProgressionStorage {
 
   static Future<List<Map<String,Object?>>> xpHistory() async {
     final p=await SharedPreferences.getInstance();
-    return (jsonDecode(p.getString(_xpHistoryKey)??'[]') as List).map((e)=>Map<String,Object?>.from(e as Map)).toList();
+    final raw=p.getString(_xpHistoryKey);
+    if(raw==null){
+      final legacy=await QuestStorage.history();
+      final migrated=legacy.map((e)=>{'id':'legacy_${e['questId']}_${e['completedAt']}','amount':e['xp'] as int? ?? 0,'source':'Quest','description':e['title'] as String? ?? 'Completed quest','date':e['completedAt'] as String? ?? DateTime.now().toIso8601String()}).toList();
+      await p.setString(_xpHistoryKey,jsonEncode(migrated));
+      return migrated;
+    }
+    return (jsonDecode(raw) as List).map((e)=>Map<String,Object?>.from(e as Map)).toList();
   }
   static Future<List<Map<String,Object?>>> rewardHistory() async {
     final p=await SharedPreferences.getInstance();
