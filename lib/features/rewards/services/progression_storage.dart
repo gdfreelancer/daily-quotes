@@ -55,11 +55,11 @@ class ProgressionStorage {
   static Future<int> totalXp() async => (await SharedPreferences.getInstance()).getInt(xpKey) ?? 0;
 
   static Future<void> recordXp({required int amount, required String source, required String description}) async {
-    if (amount <= 0) return;
+    if (amount == 0) return;
     final p = await SharedPreferences.getInstance();
     final now = DateTime.now();
     final oldXp = p.getInt(xpKey) ?? 0;
-    final newXp = oldXp + amount;
+    final newXp = (oldXp + amount).clamp(0, 1 << 30).toInt();
     await p.setInt(xpKey, newXp);
     final oldLevel = levelForXp(oldXp);
     final newLevel = levelForXp(newXp);
@@ -67,7 +67,7 @@ class ProgressionStorage {
       final rank = milestoneFor(newLevel);
       await _rewardEvent('level', rank != null && rank.level == newLevel ? rank.title : 'Level $newLevel', rank?.emoji ?? '⬆️', 0);
     }
-    final emoji = source == 'Quest' ? '🎯' : source == 'Challenge' ? '🏆' : source == 'Achievement' ? '🏅' : '⚡';
+    final emoji = amount < 0 ? '↩️' : source == 'Quest' ? '🎯' : source == 'Challenge' ? '🏆' : source == 'Achievement' ? '🏅' : '⚡';
     await _rewardEvent(source.toLowerCase(), description, emoji, amount);
     final history = List<Map<String,Object?>>.from((jsonDecode(p.getString(_xpHistoryKey) ?? '[]') as List).map((e)=>Map<String,Object?>.from(e as Map)));
     history.insert(0, {'id':now.microsecondsSinceEpoch.toString(),'amount':amount,'source':source,'description':description,'date':now.toIso8601String()});
