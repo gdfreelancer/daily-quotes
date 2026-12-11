@@ -32,7 +32,7 @@ class DashboardStorage {
 
   static Future<List<DailyQuest>> getQuests() async {
     final p = await LocalStore.getInstance();
-    if (p.getString(_dayKey) != _today()) {
+    if (LocalDate.normalizeKey(p.getString(_dayKey)) != _today()) {
       await p.setString(_dayKey, _today());
       final starters = await _starterQuests();
       await p.setString(_questsKey, jsonEncode(starters.map((e) => e.toMap()).toList()));
@@ -72,7 +72,7 @@ class DashboardStorage {
       if (p.getString(_streakDayKey) != today) {
         final yesterday = LocalDate.addDays(DateTime.now(),-1);
         final yesterdayKey = LocalDate.key(yesterday);
-        final previousDay = p.getString(_streakDayKey);
+        final previousDay = LocalDate.normalizeKey(p.getString(_streakDayKey));
         final nextStreak = previousDay == yesterdayKey ? (p.getInt(_streakKey) ?? 0) + 1 : 1;
         await p.setInt(_streakKey, nextStreak);
         await p.setString(_streakDayKey, today);
