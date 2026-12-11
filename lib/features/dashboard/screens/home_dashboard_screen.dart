@@ -19,7 +19,6 @@ class HomeDashboardScreen extends StatefulWidget {
 class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   List<DailyQuest> _quests = []; String _name = 'Adventurer'; String _avatar = '🧭'; int _xp = 0; int _streak = 0; bool _loading = true;
   int get _done => _quests.where((q) => q.isCompleted).length;
-  int get _target => _quests.isEmpty ? 3 : _quests.length;
   double get _progress => _quests.isEmpty ? 0 : _done / _quests.length;
 
   @override void initState() { super.initState(); _load(); }
@@ -73,10 +72,10 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             ])),
             Checkbox(value: q.isCompleted, activeColor: AppColors.green, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)), onChanged: (_) => _toggle(q)),
           ])))),
-          OutlinedButton.icon(onPressed: () => _open(const QuickAddQuestScreen()), icon: const Icon(Icons.add_rounded), label: const Text('Add a quest'), style: OutlinedButton.styleFrom(foregroundColor: AppColors.green, side: const BorderSide(color: AppColors.green), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))),
+          OutlinedButton(onPressed: () => _open(const QuickAddQuestScreen()), child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('＋', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)), SizedBox(width: 8), Text('Add a quest')]), style: OutlinedButton.styleFrom(foregroundColor: AppColors.green, side: const BorderSide(color: AppColors.green), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))), 
           const SizedBox(height: 20),
           Row(children: [
-            Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('🔥', style: TextStyle(fontSize: 25)), SizedBox(height: 8), Text('$_streak day streak', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), SizedBox(height: 3), Text('Keep showing up', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
+            Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('🔥', style: TextStyle(fontSize: 25)), const SizedBox(height: 8), Text('$_streak day streak', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), const SizedBox(height: 3), const Text('Keep showing up', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
             const SizedBox(width: 12), Expanded(child: GestureDetector(onTap: () => _open(const DailyChallengeDetailsScreen()), child: DashboardCard(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('🌟', style: TextStyle(fontSize: 25)), SizedBox(height: 8), Text('Daily challenge', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), SizedBox(height: 3), Text('Try something extra', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
           ]),
           const SizedBox(height: 20),
