@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/habit.dart';
 import '../models/habit_challenge.dart';
+import '../../rewards/services/progression_storage.dart';
 
 class HabitStorage {
   static const _habitsKey='habits_items_v1',_historyKey='habits_history_v1',_challengeKey='habit_challenges_v1',_claimedKey='habit_challenge_claimed_v1';
@@ -24,5 +25,5 @@ class HabitStorage {
   static Future<int> challengeProgress(HabitChallenge c) async {final h=await _history();final now=DateTime.now();if(c.type=='Daily')return (h[dayKey()] as List? ?? []).length;var total=0;final weekStart=DateTime(now.year,now.month,now.day).subtract(Duration(days:now.weekday-1));if(c.id=='weekly_5'){for(var i=0;i<7;i++){if((h[dayKey(weekStart.add(Duration(days:i)))] as List? ?? []).isNotEmpty)total++;}return total;}for(var i=0;i<7;i++){total+=(h[dayKey(weekStart.add(Duration(days:i)))] as List? ?? []).length;}return total;}
   static String _claimPeriod(HabitChallenge c) { final now=DateTime.now(); if(c.type=='Daily') return dayKey(); final start=DateTime(now.year,now.month,now.day).subtract(Duration(days:now.weekday-1)); return dayKey(start); }
   static Future<bool> isClaimed(String id) async {final p=await SharedPreferences.getInstance();final c=(await getChallenges()).firstWhere((x)=>x.id==id);return (p.getStringList(_claimedKey)??[]).contains('${id}_${_claimPeriod(c)}');}
-  static Future<bool> claim(HabitChallenge c) async {final p=await SharedPreferences.getInstance();final key='${c.id}_${_claimPeriod(c)}';final claimed=p.getStringList(_claimedKey)??[];if(claimed.contains(key))return false;final progress=await challengeProgress(c);if(progress<c.target)return false;claimed.add(key);await p.setStringList(_claimedKey,claimed);await p.setInt('player_total_xp',(p.getInt('player_total_xp')??0)+c.rewardXp);return true;}
+  static Future<bool> claim(HabitChallenge c) async {final p=await SharedPreferences.getInstance();final key='${c.id}_${_claimPeriod(c)}';final claimed=p.getStringList(_claimedKey)??[];if(claimed.contains(key))return false;final progress=await challengeProgress(c);if(progress<c.target)return false;claimed.add(key);await p.setStringList(_claimedKey,claimed);await ProgressionStorage.recordXp(amount:c.rewardXp,source:'Challenge',description:c.title);return true;}
 }
