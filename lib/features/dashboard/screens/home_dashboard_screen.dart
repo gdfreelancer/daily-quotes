@@ -30,6 +30,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   Future<void> _load() async {
     final profile = await OnboardingStorage.readProfile();
     final allManaged = await QuestStorage.getAll();
+    await ProgressionStorage.xpHistory();
     await ProgressionStorage.unlockedIds();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
