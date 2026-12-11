@@ -13,6 +13,8 @@ import 'streak_details_screen.dart';
 import 'daily_summary_screen.dart';
 import '../../quests/screens/quest_management_screen.dart';
 import '../../quests/screens/quest_form_screen.dart';
+import '../../habits/screens/habit_dashboard_screen.dart';
+import '../../habits/screens/challenge_dashboard_screen.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -81,8 +83,19 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           const SizedBox(height: 20),
           Row(children: [
             Expanded(child: GestureDetector(onTap: () => _open(StreakDetailsScreen(streak: _streak)), child: DashboardCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('🔥', style: TextStyle(fontSize: 25)), const SizedBox(height: 8), Text('$_streak day streak', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), const SizedBox(height: 3), const Text('Keep showing up', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
-            const SizedBox(width: 12), Expanded(child: GestureDetector(onTap: () => _open(const DailyChallengeDetailsScreen()), child: DashboardCard(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('🌟', style: TextStyle(fontSize: 25)), SizedBox(height: 8), Text('Daily challenge', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), SizedBox(height: 3), Text('Try something extra', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
+            const SizedBox(width: 12), Expanded(child: GestureDetector(onTap: () => _open(const ChallengeDashboardScreen()), child: DashboardCard(child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('🌟', style: TextStyle(fontSize: 25)), SizedBox(height: 8), Text('Daily challenge', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)), SizedBox(height: 3), Text('Try something extra', style: TextStyle(fontSize: 10, color: AppColors.muted))])))),
           ]),
+          const SizedBox(height: 18),
+          GestureDetector(onTap: () => _open(const HabitDashboardScreen()), child: DashboardCard(child: Row(children: [
+            const Text('🌱', style: TextStyle(fontSize: 29)),
+            const SizedBox(width: 12),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Build better habits', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              SizedBox(height: 3),
+              Text('Track routines, streaks and weekly goals', style: TextStyle(fontSize: 10, color: AppColors.muted)),
+            ])),
+            const Icon(Icons.chevron_right, color: AppColors.muted),
+          ]))),
           const SizedBox(height: 20),
           SectionHeading('Recent wins', action: 'View summary', onTap: () => _open(const DailySummaryScreen())),
           DashboardCard(child: Row(children: [const Text('🏅', style: TextStyle(fontSize: 29)), const SizedBox(width: 12), Expanded(child: Text(_done > 0 ? 'You completed $_done quest${_done == 1 ? '' : 's'} today. That deserves a little celebration!' : 'Your next achievement is one small action away.', style: const TextStyle(fontSize: 12, height: 1.4, fontWeight: FontWeight.w600)))])),
