@@ -1,0 +1,6 @@
+import 'package:flutter/material.dart';
+import '../services/settings_storage.dart';
+import '../widgets/settings_widgets.dart';
+class StreakSettingsScreen extends StatefulWidget{const StreakSettingsScreen({super.key});@override State<StreakSettingsScreen> createState()=>_StreakSettingsScreenState();}
+class _StreakSettingsScreenState extends State<StreakSettingsScreen>{int goal=7;@override void initState(){super.initState();SettingsStorage.read().then((v){if(mounted)setState(()=>goal=v['streakGoal'] as int);});}
+@override Widget build(BuildContext context)=>SettingsPage(title:'Streak settings',subtitle:'Set a personal streak milestone to work toward. This does not change how streaks are calculated.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('$goal consecutive days',style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800)),Slider(value:goal.toDouble(),min:1,max:100,divisions:99,label:'$goal days',onChanged:(v)=>setState(()=>goal=v.round())),FilledButton(onPressed:()async{await SettingsStorage.setStreakGoal(goal);if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Streak goal saved.')));},child:const Text('Save streak goal'))]));}
