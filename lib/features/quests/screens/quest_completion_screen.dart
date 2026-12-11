@@ -30,6 +30,7 @@ class QuestCompletionScreen extends StatelessWidget {
             onPressed: () async {
               final before = await ProgressionStorage.totalXp();
               await QuestStorage.complete(quest.id);
+              await ProgressionStorage.unlockedIds();
               final after = await ProgressionStorage.totalXp();
               if (!context.mounted) return;
               if (ProgressionStorage.levelForXp(after) > ProgressionStorage.levelForXp(before)) {
