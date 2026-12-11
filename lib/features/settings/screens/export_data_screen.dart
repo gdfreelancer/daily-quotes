@@ -33,7 +33,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     title:'Export data',
     subtitle:'Save a complete JSON backup of your profile, preferences, quests, habits, XP history and achievements to a location you choose.',
     child:Column(children:[
-      if(loading)const CircularProgressIndicator() else TextField(readOnly:true,maxLines:10,controller:TextEditingController(text:data),decoration:const InputDecoration(border:OutlineInputBorder())),
+      if(loading)const CircularProgressIndicator() else Container(width:double.infinity,padding:const EdgeInsets.all(14),decoration:BoxDecoration(border:Border.all(color:Colors.grey.shade300),borderRadius:BorderRadius.circular(12)),child:SelectableText(data,maxLines:10)),
       const SizedBox(height:14),
       FilledButton.icon(onPressed:loading||saving?null:_saveFile,icon:const Icon(Icons.save_alt),label:Text(saving?'Saving…':'Save backup file')),
       TextButton.icon(onPressed:loading?null:_copy,icon:const Icon(Icons.copy),label:const Text('Copy backup JSON')),
