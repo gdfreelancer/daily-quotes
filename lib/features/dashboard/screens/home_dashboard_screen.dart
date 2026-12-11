@@ -7,7 +7,6 @@ import '../../quests/models/quest.dart' as managed;
 import '../../quests/services/quest_storage.dart';
 import '../widgets/dashboard_components.dart';
 import 'daily_progress_details_screen.dart';
-import 'daily_challenge_details_screen.dart';
 import 'player_level_details_screen.dart';
 import 'streak_details_screen.dart';
 import 'daily_summary_screen.dart';
