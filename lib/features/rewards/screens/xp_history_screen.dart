@@ -47,7 +47,7 @@ class _XpHistoryScreenState extends State<XpHistoryScreen> {
                   Text(item['description'] as String? ?? 'XP earned', style: const TextStyle(fontWeight: FontWeight.w800)),
                   Text('${item['source']} • $dateLabel', style: const TextStyle(color: AppColors.muted, fontSize: 10)),
                 ])),
-                Text('+ ${item['amount']} XP', style: const TextStyle(color: AppColors.green, fontWeight: FontWeight.w900)),
+                Text('${(item['amount'] as int? ?? 0) >= 0 ? '+' : ''}${item['amount']} XP', style: TextStyle(color: (item['amount'] as int? ?? 0) < 0 ? AppColors.orange : AppColors.green, fontWeight: FontWeight.w900)),
               ])),
             );
           }),
