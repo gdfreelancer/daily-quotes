@@ -7,6 +7,7 @@ class DashboardStorage {
   static const _dayKey = 'dashboard_day';
   static const _xpKey = 'player_total_xp';
   static const _streakKey = 'player_current_streak';
+  static const _streakDayKey = 'player_last_streak_day';
   static String _today() { final d = DateTime.now(); return '${d.year}-${d.month}-${d.day}'; }
 
   static List<DailyQuest> _starterQuests() => const [
@@ -51,9 +52,17 @@ class DashboardStorage {
     await _save(quests);
     final p = await SharedPreferences.getInstance();
     final current = p.getInt(_xpKey) ?? 0;
-    await p.setInt(_xpKey, (current + (wasCompleted ? -quests[index].xp : quests[index].xp)).clamp(0, 1 << 30));
+    await p.setInt(_xpKey, (current + (wasCompleted ? -quests[index].xp : quests[index].xp)).clamp(0, 1 << 30).toInt());
     if (!wasCompleted && quests.every((e) => e.isCompleted)) {
-      await p.setInt(_streakKey, (p.getInt(_streakKey) ?? 0) + 1);
+      final today = _today();
+      if (p.getString(_streakDayKey) != today) {
+        final yesterday = DateTime.now().subtract(const Duration(days: 1));
+        final yesterdayKey = '${yesterday.year}-${yesterday.month}-${yesterday.day}';
+        final previousDay = p.getString(_streakDayKey);
+        final nextStreak = previousDay == yesterdayKey ? (p.getInt(_streakKey) ?? 0) + 1 : 1;
+        await p.setInt(_streakKey, nextStreak);
+        await p.setString(_streakDayKey, today);
+      }
     }
   }
 
