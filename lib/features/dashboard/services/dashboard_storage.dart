@@ -13,7 +13,7 @@ class DashboardStorage {
 
   static Future<List<DailyQuest>> _starterQuests() async {
     final profile = await OnboardingStorage.readProfile();
-    final target = (profile['target'] as int).clamp(1, 10);
+    final target = (profile['target'] as int).clamp(1, 10).toInt();
     const templates = [
       DailyQuest(id: 'move', title: 'Move your body for 20 minutes', category: 'HEALTH', emoji: '🏃', xp: 25),
       DailyQuest(id: 'read', title: 'Read 10 pages', category: 'LEARNING', emoji: '📚', xp: 20),
