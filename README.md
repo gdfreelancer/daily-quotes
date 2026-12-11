@@ -14,8 +14,16 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Separate detail screens for level, progress, quest preview, challenge, streak and daily summary.
 - Daily quests, completion state and XP stored locally on the device.
 
+## Phase 3 – Quest management system
+- All, Today, Upcoming, Completed and Missed quest views.
+- Create, edit, view and delete quests with title, description, category, difficulty, XP reward, start/due dates, reminder preference/time, repeat schedule, icon, colour and notes.
+- Quest completion confirmation and celebration, XP rewards and completion history.
+- Daily, weekdays, weekly and monthly recurring quests advance to their next occurrence after completion.
+- Existing Phase 2 daily quests are migrated into the quest manager on first open.
+- Quest and completion history are stored locally using SharedPreferences.
+
 ## Offline-first
-No backend, API, Firebase, account or runtime network dependency is required. Dashboard data uses SharedPreferences.
+No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
 
 ## Run locally
     flutter pub get
@@ -24,8 +32,8 @@ No backend, API, Firebase, account or runtime network dependency is required. Da
 ## Project structure
 - lib/core: shared theme, local storage and reusable widgets.
 - lib/features/onboarding: onboarding flow and individual screens.
-- lib/features/dashboard: dashboard models, local services, widgets and individual screens.
+- lib/features/dashboard: dashboard models, local services, widgets and individual screens.\n- lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
-Quest templates currently use local sample data; quest management, habits, full rewards, calendar, analytics and advanced profile features are planned for later phases.
+Habits, expanded challenges and rewards, calendar, analytics and advanced profile features are planned for later phases.
