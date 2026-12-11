@@ -1,5 +1,6 @@
 import 'dart:convert';
 import '../../../core/storage/local_store.dart';
+import '../../../core/utils/local_date.dart';
 import '../../quests/services/quest_storage.dart';
 import '../../habits/services/habit_storage.dart';
 import '../../dashboard/services/dashboard_storage.dart';
@@ -92,7 +93,7 @@ class ProgressionStorage {
     for(final habit in habits){final completed=await HabitStorage.datesFor(habit.id);activityCount+=completed.length;dates.addAll(completed.map(HabitStorage.dayKey));}
     final habitStreak=habits.isEmpty?0:(await Future.wait(habits.map((h)=>HabitStorage.streak(h.id)))).fold<int>(0,(a,b)=>a>b?a:b);final streak=habitStreak>(await DashboardStorage.getStreak())?habitStreak:await DashboardStorage.getStreak();
     final early=quests.any((q){final d=DateTime.tryParse(q['completedAt'] as String? ?? '');return d!=null&&d.hour<9;});
-    var perfectWeek=false;final today=DateTime.now();for(var i=0;i<7;i++){if(!dates.contains(HabitStorage.dayKey(DateTime(today.year,today.month,today.day).subtract(Duration(days:i))))){perfectWeek=false;break;}perfectWeek=true;}
+    var perfectWeek=false;final today=DateTime.now();for(var i=0;i<7;i++){if(!dates.contains(HabitStorage.dayKey(LocalDate.addDays(today,-i)))){perfectWeek=false;break;}perfectWeek=true;}
     final level=levelForXp(xp);
     final checks=<String,bool>{
       'first_step':activityCount>0,
