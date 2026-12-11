@@ -16,7 +16,7 @@ class AnalyticsSnapshot {
   int get completedQuests=>questHistory.length;
   int get missedQuests=>quests.where((q)=>q.status==QuestStatus.missed).length;
   int get activeQuests=>quests.where((q)=>q.status==QuestStatus.active).length;
-  int get completedHabits=>habitDates.values.fold<int>(0,(a,b)=>a+b.length);
+  int get completedHabits=>habitDates.values.fold<int>(0,(a,b)=>a+b.length);\n  double get questCompletionRate {final total=completedQuests+activeQuests+missedQuests;return total==0?0:completedQuests/total;}\n  String get mostCompletedCategory {if(categories.isEmpty)return 'No data';final best=categories.entries.reduce((a,b)=>a.value>=b.value?a:b);return best.key;}\n  String get mostProductiveDay {if(activityDates.isEmpty)return 'No activity yet';final best=activityDates.reduce((a,b)=>activitiesOn(a)>=activitiesOn(b)?a:b);return '${best.day}/${best.month}/${best.year}';}
   int get currentActivityStreak {final keys=activityDates.map(HabitStorage.dayKey).toSet();var cursor=DateTime.now();if(!keys.contains(HabitStorage.dayKey(cursor)))cursor=cursor.subtract(const Duration(days:1));var run=0;while(keys.contains(HabitStorage.dayKey(cursor))){run++;cursor=cursor.subtract(const Duration(days:1));}return run;}
   String get mostProductiveWeekday {final counts=weekdayCounts();if(counts.values.every((v)=>v==0))return 'Not enough data';return counts.entries.reduce((a,b)=>a.value>=b.value?a:b).key;}
   int get activityDays=>{...dailyQuestCounts.keys,...dailyHabitCounts.keys}.where((k)=>(dailyQuestCounts[k]??0)+(dailyHabitCounts[k]??0)>0).length;
