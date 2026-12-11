@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
 import 'core/theme/app_theme.dart';
+import 'features/settings/services/settings_storage.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final preferences = await SettingsStorage.read();
+  const colors = {'green': Color(0xFF21865B), 'blue': Color(0xFF3478C8), 'purple': Color(0xFF7956B8), 'orange': Color(0xFFDA8738), 'teal': Color(0xFF218F91)};
+  AppTheme.setAccent(colors[preferences['accent']] ?? AppColors.green);
   runApp(const DailyQuestsApp());
 }
 
