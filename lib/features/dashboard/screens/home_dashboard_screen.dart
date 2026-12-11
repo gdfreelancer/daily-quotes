@@ -17,6 +17,8 @@ import '../../rewards/screens/rewards_dashboard_screen.dart';
 import '../../rewards/screens/level_up_screen.dart';
 import '../../rewards/services/progression_storage.dart';
 import '../../analytics/screens/analytics_dashboard_screen.dart';
+import '../../settings/screens/player_profile_screen.dart';
+import '../../settings/screens/settings_dashboard_screen.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -56,6 +58,8 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               const Text('YOUR DAILY ADVENTURE', style: TextStyle(fontSize: 9, letterSpacing: 1.3, color: AppColors.muted, fontWeight: FontWeight.w800)),
               Text('Hey, $_name 👋', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             ])),
+            IconButton(onPressed: () => _open(const PlayerProfileScreen()), icon: const Text('👤', style: TextStyle(fontSize: 22)), tooltip: 'Player profile'),
+            IconButton(onPressed: () => _open(const SettingsDashboardScreen()), icon: const Text('⚙️', style: TextStyle(fontSize: 21)), tooltip: 'Settings'),
             IconButton(onPressed: () => _open(const DailySummaryScreen()), icon: const Text('📊', style: TextStyle(fontSize: 23)), tooltip: 'Daily summary'),
           ]),
           const SizedBox(height: 24),
