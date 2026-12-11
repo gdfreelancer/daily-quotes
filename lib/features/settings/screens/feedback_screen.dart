@@ -1,0 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../widgets/settings_widgets.dart';
+class FeedbackScreen extends StatefulWidget{const FeedbackScreen({super.key});@override State<FeedbackScreen> createState()=>_FeedbackScreenState();}
+class _FeedbackScreenState extends State<FeedbackScreen>{final c=TextEditingController();@override void dispose(){c.dispose();super.dispose();}@override Widget build(BuildContext context)=>SettingsPage(title:'Feedback',subtitle:'Write your feedback or feature request. This offline version does not submit it to a server.',child:Column(children:[TextField(controller:c,maxLines:7,maxLength:1000,decoration:const InputDecoration(hintText:'What would make Daily Quests better?')),const SizedBox(height:12),FilledButton.icon(onPressed:()async{if(c.text.trim().isEmpty)return;await Clipboard.setData(ClipboardData(text:c.text.trim()));if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Feedback copied. You can share it wherever you prefer.')));},icon:const Icon(Icons.copy),label:const Text('Copy feedback'))]));}
