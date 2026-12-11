@@ -39,6 +39,18 @@ An offline-first Flutter app that turns everyday goals into motivating quests.
 - Rewards dashboard, XP history, achievement details, unlocked/locked achievements, badge collection and reward history.
 - All XP, unlocks and reward history are stored locally with SharedPreferences.
 
+## Phase 6 – Calendar, statistics and analytics
+- Calendar dashboard with month navigation, activity indicators, selected-day totals and daily history drill-down.
+- Daily history for quest completions, habit check-ins and XP recorded on a selected date.
+- Weekly, monthly and year-to-date overview screens.
+- Progress analytics with daily averages, productive weekday patterns and longest streak.
+- Quest statistics for currently tracked, completed and missed quests.
+- Habit analytics with per-habit check-ins, 30-day consistency and weekly targets.
+- Streak history based on recorded activity days.
+- XP analytics with daily XP trends and recent reward ledger entries.
+- Category analytics showing completed quests by category.
+- All reports are calculated on-device from quest history, habit check-ins and XP history; no analytics service or network connection is used.
+
 ## Offline-first
 No backend, API, Firebase, account or runtime network dependency is required. Onboarding, dashboard and quest data use SharedPreferences. Reminder preferences are saved locally; actual notification scheduling is not yet implemented.
 
@@ -53,7 +65,8 @@ No backend, API, Firebase, account or runtime network dependency is required. On
 - lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
 - lib/features/habits: habit and challenge models, local storage, dashboard, forms, details, calendar, streaks, statistics and challenge flows.
 - lib/features/rewards: XP ledger, level progression, achievement evaluation, badge collection and reward history.
+- lib/features/analytics: local analytics aggregation, calendar, history, trend reports and reusable analytics widgets.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
-Broader analytics and advanced profile features are planned for later phases.
+Advanced profile features are planned for later phases.
