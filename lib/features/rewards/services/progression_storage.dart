@@ -76,12 +76,7 @@ class ProgressionStorage {
     final p=await LocalStore.getInstance();
     return (jsonDecode(p.getString(_rewardHistoryKey)??'[]') as List).map((e)=>Map<String,Object?>.from(e as Map)).toList();
   }
-  static Future<void> _rewardEvent(String type,String title,String emoji,int xp) async {
-    final p=await LocalStore.getInstance();
-    final list=List<Map<String,Object?>>.from((jsonDecode(p.getString(_rewardHistoryKey)??'[]') as List).map((e)=>Map<String,Object?>.from(e as Map)));
-    list.insert(0,{'type':type,'title':title,'emoji':emoji,'xp':xp,'date':DateTime.now().toIso8601String()});
-    await p.setString(_rewardHistoryKey,jsonEncode(list.take(1000).toList()));
-  }
+
   static Future<List<String>> unlockedIds() async {
     final p=await LocalStore.getInstance();
     final stored=p.getStringList(_unlockedKey)??[];
