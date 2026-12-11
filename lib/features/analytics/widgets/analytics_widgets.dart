@@ -20,7 +20,7 @@ class AnalyticsSection extends StatelessWidget {
 class AnalyticsBar extends StatelessWidget {
   const AnalyticsBar({super.key,required this.label,required this.value,required this.maxValue,this.trailing});
   final String label;final int value,maxValue;final String? trailing;
-  @override Widget build(BuildContext context){final ratio=maxValue<=0?0.0:(value/maxValue).clamp(0.0,1.0);return Padding(padding:const EdgeInsets.only(bottom:13),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:Text(label,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700))),Text(trailing??'$value',style:const TextStyle(fontSize:11,color:AppColors.muted,fontWeight:FontWeight.w800))]),const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:ratio,minHeight:8,backgroundColor:AppColors.mint,color:AppColors.green))]));}
+  @override Widget build(BuildContext context){final ratio=maxValue<=0?0.0:(value/maxValue).clamp(0.0,1.0).toDouble();return Padding(padding:const EdgeInsets.only(bottom:13),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:Text(label,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700))),Text(trailing??'$value',style:const TextStyle(fontSize:11,color:AppColors.muted,fontWeight:FontWeight.w800))]),const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:ratio,minHeight:8,backgroundColor:AppColors.mint,color:AppColors.green))]));}
 }
 class AnalyticsLoader extends StatefulWidget {
   const AnalyticsLoader({super.key,required this.builder});final Widget Function(BuildContext,AnalyticsSnapshot) builder;
