@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/storage/onboarding_storage.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/primary_button.dart';
-import 'app_ready_screen.dart';
+import '../../dashboard/screens/home_dashboard_screen.dart';
 
 class SetupCompleteScreen extends StatelessWidget {
   const SetupCompleteScreen({super.key});
@@ -29,7 +29,7 @@ class SetupCompleteScreen extends StatelessWidget {
             ])),
           const SizedBox(height: 30),
           PrimaryButton(label: 'Let’s go', onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute<void>(builder: (_) => const AppReadyScreen()), (route) => false)),
+            MaterialPageRoute<void>(builder: (_) => const HomeDashboardScreen()), (route) => false)),
         ]),
       )));
     });
