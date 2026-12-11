@@ -13,13 +13,15 @@ class AppColors {
 }
 
 class AppTheme {
+  static final ValueNotifier<Color> accent = ValueNotifier<Color>(AppColors.green);
+  static void setAccent(Color color) => accent.value = color;
   static ThemeData get light {
     final base = ThemeData(
       useMaterial3: true,
       fontFamily: 'sans-serif',
       scaffoldBackgroundColor: AppColors.canvas,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.green,
+        seedColor: accent.value,
         brightness: Brightness.light,
         surface: AppColors.card,
       ),
