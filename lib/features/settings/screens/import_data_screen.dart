@@ -39,12 +39,11 @@ class _ImportDataScreenState extends State<ImportDataScreen> {
     title:'Import data',
     subtitle:'Choose a Daily Quests JSON backup file or paste its contents below. Restoring replaces matching local data.',
     child:Column(children:[
-      OutlinedButton.icon(onPressed:busy?_null:_pickFile,icon:const Icon(Icons.folder_open),label:const Text('Choose backup file')),
+      OutlinedButton.icon(onPressed:busy?null:_pickFile,icon:const Icon(Icons.folder_open),label:const Text('Choose backup file')),
       const SizedBox(height:12),
-      TextField(controller:c,maxLines:10,decoration:const InputDecoration(hintText:'Paste backup JSON here',alignLabelWithHint:true)),
+      TextField(controller:c,maxLines:10,onChanged:(_)=>setState((){}),decoration:const InputDecoration(hintText:'Paste backup JSON here',alignLabelWithHint:true)),
       const SizedBox(height:14),
       FilledButton(onPressed:busy||c.text.trim().isEmpty?null:restore,child:Text(busy?'Restoring…':'Restore backup')),
     ]),
   );
-  VoidCallback? get _null=>null;
 }
