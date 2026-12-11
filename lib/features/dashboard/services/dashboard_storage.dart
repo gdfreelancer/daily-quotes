@@ -48,7 +48,7 @@ class DashboardStorage {
   }
 
   static Future<void> _save(List<DailyQuest> quests) async {
-    final p = await SharedPreferences.getInstance();
+    final p = await LocalStore.getInstance();
     await p.setString(_questsKey, jsonEncode(quests.map((e) => e.toMap()).toList()));
   }
 
@@ -65,7 +65,7 @@ class DashboardStorage {
     final wasCompleted = quests[index].isCompleted;
     quests[index] = quests[index].copyWith(isCompleted: !wasCompleted);
     await _save(quests);
-    final p = await SharedPreferences.getInstance();
+    final p = await LocalStore.getInstance();
     final current = p.getInt(_xpKey) ?? 0;
     await p.setInt(_xpKey, (current + (wasCompleted ? -quests[index].xp : quests[index].xp)).clamp(0, 1 << 30).toInt());
     if (!wasCompleted && quests.every((e) => e.isCompleted)) {
@@ -81,6 +81,6 @@ class DashboardStorage {
     }
   }
 
-  static Future<int> getTotalXp() async => (await SharedPreferences.getInstance()).getInt(_xpKey) ?? 0;
-  static Future<int> getStreak() async => (await SharedPreferences.getInstance()).getInt(_streakKey) ?? 0;
+  static Future<int> getTotalXp() async => (await LocalStore.getInstance()).getInt(_xpKey) ?? 0;
+  static Future<int> getStreak() async => (await LocalStore.getInstance()).getInt(_streakKey) ?? 0;
 }

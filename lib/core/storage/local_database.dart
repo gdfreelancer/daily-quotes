@@ -42,12 +42,15 @@ class LocalDatabase {
     if(value is String){type='string';encoded=value;}else if(value is bool){type='bool';encoded=value.toString();}else if(value is int){type='int';encoded=value.toString();}else if(value is double){type='double';encoded=value.toString();}else if(value is List<String>){type='stringList';encoded=jsonEncode(value);}else{throw ArgumentError.value(value);}
     await db.insert('local_values',{'key':key,'type':type,'value':encoded},conflictAlgorithm:ConflictAlgorithm.replace);
   }
-  Future<void> remove(String key) async => (await database).delete('local_values',where:'key = ?',whereArgs:[key]);
+  Future<void> remove(String key) async { await (await database).delete('local_values',where:'key = ?',whereArgs:[key]); }
   Future<void> replaceAll(Map<String,Object?> values) async {
     final db=await database;
     await db.transaction((txn) async {
       await txn.delete('local_values',where:'key != ?',whereArgs:['__migration_v1']);
+      await txn.delete('xp_events');
       for(final e in values.entries){final v=e.value;if(v is String||v is bool||v is int||v is double||v is List<String>){late String type;late String data;if(v is String){type='string';data=v;}else if(v is bool){type='bool';data=v.toString();}else if(v is int){type='int';data=v.toString();}else if(v is double){type='double';data=v.toString();}else{type='stringList';data=jsonEncode(v);}await txn.insert('local_values',{'key':e.key,'type':type,'value':data},conflictAlgorithm:ConflictAlgorithm.replace);}}
+      final rawHistory=values['player_xp_history_v1'];
+      if(rawHistory is String){for(final row in (jsonDecode(rawHistory) as List)){if(row is Map&&row['id'] is String){await txn.insert('xp_events',{'event_id':row['id'],'created_at':row['date'] as String? ?? DateTime.now().toIso8601String()},conflictAlgorithm:ConflictAlgorithm.ignore);}}}
     });
   }
   Future<bool> recordXpOnce({required String eventId,required int amount,required String source,required String description}) async {
@@ -55,7 +58,7 @@ class LocalDatabase {
     return db.transaction((txn) async {
       try{await txn.insert('xp_events',{'event_id':eventId,'created_at':DateTime.now().toIso8601String()});}on DatabaseException{return false;}
       Future<String?> get(String key) async {final rows=await txn.query('local_values',columns:['value'],where:'key = ?',whereArgs:[key],limit:1);return rows.isEmpty?null:rows.first['value'] as String;}
-      Future<void> put(String key,String type,String value) async => txn.insert('local_values',{'key':key,'type':type,'value':value},conflictAlgorithm:ConflictAlgorithm.replace);
+      Future<void> put(String key,String type,String value) async { await txn.insert('local_values',{'key':key,'type':type,'value':value},conflictAlgorithm:ConflictAlgorithm.replace); }
       final oldXp=int.tryParse(await get('player_total_xp')??'0')??0;final next=(oldXp+amount).clamp(0,1<<30).toInt();final now=DateTime.now();
       final history=(jsonDecode(await get('player_xp_history_v1')??'[]') as List).map((e)=>Map<String,Object?>.from(e as Map)).toList();
       final rewards=(jsonDecode(await get('player_reward_history_v1')??'[]') as List).map((e)=>Map<String,Object?>.from(e as Map)).toList();

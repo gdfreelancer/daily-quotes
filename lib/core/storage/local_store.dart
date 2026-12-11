@@ -5,7 +5,7 @@ class LocalStore {
   static LocalStore? _instance;
   static Future<void>? _initializing;
   static Future<void> initialize() async {_initializing??=_load();await _initializing;}
-  static Future<void> _load() async => _instance=LocalStore._(await LocalDatabase.instance.readAll());
+  static Future<void> _load() async { _instance=LocalStore._(await LocalDatabase.instance.readAll()); }
   static Future<LocalStore> getInstance() async {await initialize();return _instance!;}
   String? getString(String k)=>_values[k] as String?;
   int? getInt(String k)=>_values[k] as int?;
@@ -27,7 +27,7 @@ class LocalStore {
   }
   static Future<Map<String,Object?>> exportAll() async=>Map<String,Object?>.from((await getInstance())._values);
   static Future<void> importAll(Map<String,Object?> data) async {
-    final clean=<String,Object?>{for(final e in data.entries)if(e.value is String||e.value is bool||e.value is int||e.value is double||e.value is List<String>)e.key:e.value};
+    final clean=<String,Object?>{};for(final e in data.entries){final v=e.value;if(v is String||v is bool||v is int||v is double||v is List<String>)clean[e.key]=v;else if(v is List&&v.every((x)=>x is String))clean[e.key]=List<String>.from(v);}
     await LocalDatabase.instance.replaceAll(clean);await initialize();_instance!._values..clear()..addAll(await LocalDatabase.instance.readAll());
   }
 }

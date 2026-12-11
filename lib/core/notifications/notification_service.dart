@@ -25,6 +25,7 @@ class NotificationService {
   static int _id(String value)=>value.codeUnits.fold<int>(17,(a,b)=>(a*31+b)&0x7fffffff);
   static Future<void> scheduleQuest(Quest quest) async {
     await initialize();
+    await _plugin.cancel(_id(quest.id));
     final prefs=await SharedPreferences.getInstance();
     if(prefs.getBool('notifications_enabled')!=true||!quest.reminderEnabled||quest.status!=QuestStatus.active||quest.reminderTime.isEmpty)return;
     final parts=quest.reminderTime.split(':');if(parts.length!=2)return;
