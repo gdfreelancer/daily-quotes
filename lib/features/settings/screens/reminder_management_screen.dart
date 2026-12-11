@@ -1,0 +1,6 @@
+import 'package:flutter/material.dart';
+import '../services/settings_storage.dart';
+import '../widgets/settings_widgets.dart';
+class ReminderManagementScreen extends StatefulWidget{const ReminderManagementScreen({super.key});@override State<ReminderManagementScreen> createState()=>_ReminderManagementScreenState();}
+class _ReminderManagementScreenState extends State<ReminderManagementScreen>{bool enabled=false;int lead=15;@override void initState(){super.initState();SettingsStorage.read().then((v){if(mounted)setState((){enabled=v['defaultReminder'] as bool;lead=v['reminderLead'] as int;});});}
+@override Widget build(BuildContext context)=>SettingsPage(title:'Reminder management',subtitle:'Set defaults for newly created reminders. These preferences are saved locally.',child:Column(children:[SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('Default reminders on new quests'),value:enabled,onChanged:(v)async{setState(()=>enabled=v);await SettingsStorage.setDefaultReminder(v);}),const SizedBox(height:18),SettingsChoice(title:'Reminder advance notice',value:'$lead min',options:const ['5 min','15 min','30 min','45 min','60 min'],onChanged:(v)async{final n=int.parse(v.split(' ').first);setState(()=>lead=n);await SettingsStorage.setReminderLead(n);})]));}
