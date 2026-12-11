@@ -32,6 +32,8 @@ class LocalDatabase {
         else{continue;}
         await txn.insert('local_values',{'key':key,'type':type,'value':encoded},conflictAlgorithm:ConflictAlgorithm.ignore);
       }
+      final xpRows=await txn.query('local_values',columns:['value'],where:'key = ?',whereArgs:['player_xp_history_v1'],limit:1);
+      if(xpRows.isNotEmpty){final raw=xpRows.first['value'] as String;for(final item in (jsonDecode(raw) as List)){if(item is Map&&item['id'] is String){await txn.insert('xp_events',{'event_id':item['id'],'created_at':item['date'] as String? ?? DateTime.now().toIso8601String()},conflictAlgorithm:ConflictAlgorithm.ignore);}}}
       await txn.insert('local_values',{'key':'__migration_v1','type':'bool','value':'true'},conflictAlgorithm:ConflictAlgorithm.replace);
     });
   }

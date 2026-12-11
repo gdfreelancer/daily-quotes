@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import '../../features/quests/models/quest.dart';
-import '../../features/quests/services/quest_storage.dart';
 
 class NotificationService {
   NotificationService._();
@@ -38,9 +37,9 @@ class NotificationService {
     await _plugin.zonedSchedule(_id(quest.id),'Quest reminder: ${quest.title}','It is time for your quest. Tap to review your progress.',scheduled,details,androidScheduleMode:AndroidScheduleMode.inexactAllowWhileIdle,payload:quest.id);
   }
   static Future<void> cancelQuest(String id) async {await initialize();await _plugin.cancel(_id(id));}
-  static Future<void> reconcileReminders() async {
+  static Future<void> reconcileReminders(List<Quest> quests) async {
     await initialize();await _plugin.cancelAll();
     final prefs=await SharedPreferences.getInstance();if(prefs.getBool('notifications_enabled')!=true)return;
-    final quests=await QuestStorage.getAll();for(final quest in quests){await scheduleQuest(quest);}
+    for(final quest in quests){await scheduleQuest(quest);}
   }
 }
