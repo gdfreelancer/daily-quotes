@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../quests/services/quest_storage.dart';
 import '../../habits/services/habit_storage.dart';
+import '../../dashboard/services/dashboard_storage.dart';
 
 class LevelMilestone {
   const LevelMilestone(this.level, this.title, this.emoji);
@@ -66,6 +67,8 @@ class ProgressionStorage {
       final rank = milestoneFor(newLevel);
       await _rewardEvent('level', rank != null && rank.level == newLevel ? rank.title : 'Level $newLevel', rank?.emoji ?? '⬆️', 0);
     }
+    final emoji = source == 'Quest' ? '🎯' : source == 'Challenge' ? '🏆' : source == 'Achievement' ? '🏅' : '⚡';
+    await _rewardEvent(source.toLowerCase(), description, emoji, amount);
     final history = List<Map<String,Object?>>.from((jsonDecode(p.getString(_xpHistoryKey) ?? '[]') as List).map((e)=>Map<String,Object?>.from(e as Map)));
     history.insert(0, {'id':now.microsecondsSinceEpoch.toString(),'amount':amount,'source':source,'description':description,'date':now.toIso8601String()});
     await p.setString(_xpHistoryKey,jsonEncode(history.take(1000).toList()));
@@ -101,7 +104,7 @@ class ProgressionStorage {
     var activityCount=quests.length;
     final dates=<String>{};
     for(final habit in habits){final completed=await HabitStorage.datesFor(habit.id);activityCount+=completed.length;dates.addAll(completed.map(HabitStorage.dayKey));}
-    final streak=habits.isEmpty?0:(await Future.wait(habits.map((h)=>HabitStorage.streak(h.id)))).fold<int>(0,(a,b)=>a>b?a:b);
+    final habitStreak=habits.isEmpty?0:(await Future.wait(habits.map((h)=>HabitStorage.streak(h.id)))).fold<int>(0,(a,b)=>a>b?a:b);final streak=habitStreak>(await DashboardStorage.getStreak())?habitStreak:await DashboardStorage.getStreak();
     final early=quests.any((q){final d=DateTime.tryParse(q['completedAt'] as String? ?? '');return d!=null&&d.hour<9;});
     var perfectWeek=false;final today=DateTime.now();for(var i=0;i<7;i++){if(!dates.contains(HabitStorage.dayKey(DateTime(today.year,today.month,today.day).subtract(Duration(days:i))))){perfectWeek=false;break;}perfectWeek=true;}
     final level=levelForXp(xp);
@@ -115,7 +118,7 @@ class ProgressionStorage {
       'legend':level>=50,
     };
     var changed=false;
-    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await _rewardEvent('achievement',achievement.title,achievement.emoji,achievement.rewardXp);await recordXp(amount:achievement.rewardXp,source:'Achievement',description:achievement.title);}}
+    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await recordXp(amount:achievement.rewardXp,source:'Achievement',description:achievement.title);}}
     if(changed)await p.setStringList(_unlockedKey,stored);
     return stored;
   }
