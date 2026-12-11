@@ -32,7 +32,8 @@ No backend, API, Firebase, account or runtime network dependency is required. On
 ## Project structure
 - lib/core: shared theme, local storage and reusable widgets.
 - lib/features/onboarding: onboarding flow and individual screens.
-- lib/features/dashboard: dashboard models, local services, widgets and individual screens.\n- lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
+- lib/features/dashboard: dashboard models, local services, widgets and individual screens.
+- lib/features/quests: quest model, local storage, management, form, details, category/difficulty selectors, completion and history screens.
 - lib/app.dart: application entry and route helpers.
 - lib/main.dart: Flutter application bootstrap.
 
