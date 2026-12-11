@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/daily_quest.dart';
+import '../../../core/storage/onboarding_storage.dart';
 
 class DashboardStorage {
   static const _questsKey = 'dashboard_quests';
@@ -10,21 +11,34 @@ class DashboardStorage {
   static const _streakDayKey = 'player_last_streak_day';
   static String _today() { final d = DateTime.now(); return '${d.year}-${d.month}-${d.day}'; }
 
-  static List<DailyQuest> _starterQuests() => const [
-    DailyQuest(id: 'move', title: 'Move your body for 20 minutes', category: 'HEALTH', emoji: '🏃', xp: 25),
-    DailyQuest(id: 'read', title: 'Read 10 pages', category: 'LEARNING', emoji: '📚', xp: 20),
-    DailyQuest(id: 'water', title: 'Drink 6 glasses of water', category: 'WELLNESS', emoji: '💧', xp: 15),
-  ];
+  static Future<List<DailyQuest>> _starterQuests() async {
+    final profile = await OnboardingStorage.readProfile();
+    final target = (profile['target'] as int).clamp(1, 10);
+    const templates = [
+      DailyQuest(id: 'move', title: 'Move your body for 20 minutes', category: 'HEALTH', emoji: '🏃', xp: 25),
+      DailyQuest(id: 'read', title: 'Read 10 pages', category: 'LEARNING', emoji: '📚', xp: 20),
+      DailyQuest(id: 'water', title: 'Drink 6 glasses of water', category: 'WELLNESS', emoji: '💧', xp: 15),
+      DailyQuest(id: 'stretch', title: 'Stretch for five minutes', category: 'HEALTH', emoji: '🧘', xp: 15),
+      DailyQuest(id: 'journal', title: 'Write down one thing you are grateful for', category: 'PERSONAL', emoji: '✍️', xp: 20),
+      DailyQuest(id: 'tidy', title: 'Tidy one small space', category: 'PRODUCTIVITY', emoji: '🧹', xp: 20),
+      DailyQuest(id: 'learn', title: 'Learn one new thing', category: 'LEARNING', emoji: '💡', xp: 20),
+      DailyQuest(id: 'connect', title: 'Reach out to someone you care about', category: 'PERSONAL', emoji: '💚', xp: 20),
+      DailyQuest(id: 'breathe', title: 'Take a mindful breathing break', category: 'WELLNESS', emoji: '🌿', xp: 15),
+      DailyQuest(id: 'plan', title: 'Plan tomorrow’s top priority', category: 'PRODUCTIVITY', emoji: '📝', xp: 20),
+    ];
+    return templates.take(target).toList();
+  }
 
   static Future<List<DailyQuest>> getQuests() async {
     final p = await SharedPreferences.getInstance();
     if (p.getString(_dayKey) != _today()) {
       await p.setString(_dayKey, _today());
-      await p.setString(_questsKey, jsonEncode(_starterQuests().map((e) => e.toMap()).toList()));
+      final starters = await _starterQuests();
+      await p.setString(_questsKey, jsonEncode(starters.map((e) => e.toMap()).toList()));
     }
     final raw = p.getString(_questsKey);
     if (raw == null) {
-      final initial = _starterQuests();
+      final initial = await _starterQuests();
       await _save(initial);
       return initial;
     }
