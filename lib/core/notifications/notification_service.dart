@@ -37,7 +37,7 @@ class NotificationService {
     const details=NotificationDetails(android:AndroidNotificationDetails('quest_reminders','Quest reminders',channelDescription:'Reminders for scheduled quests',importance:Importance.high,priority:Priority.high));
     await _plugin.zonedSchedule(_id(quest.id),'Quest reminder: ${quest.title}','It is time for your quest. Tap to review your progress.',scheduled,details,androidScheduleMode:AndroidScheduleMode.inexactAllowWhileIdle,payload:quest.id);
   }
-  static Future<void> scheduleHabit(Habit habit) async {
+  static Future<void> scheduleHabit(Habit habit,{bool skipToday=false}) async {
     await initialize();
     final id=_id('habit_${habit.id}');
     await _plugin.cancel(id);
@@ -48,7 +48,7 @@ class NotificationService {
     if(hour==null||minute==null||hour<0||hour>23||minute<0||minute>59)return;
     final now=tz.TZDateTime.now(tz.local);
     var scheduled=tz.TZDateTime(tz.local,now.year,now.month,now.day,hour,minute);
-    if(!scheduled.isAfter(now))scheduled=scheduled.add(const Duration(days:1));
+    if(skipToday||!scheduled.isAfter(now))scheduled=scheduled.add(const Duration(days:1));
     const details=NotificationDetails(android:AndroidNotificationDetails('habit_reminders','Habit reminders',channelDescription:'Daily reminders for your habits',importance:Importance.defaultImportance,priority:Priority.defaultPriority));
     await _plugin.zonedSchedule(id,'Habit reminder: ${habit.title}','A small habit check-in keeps your progress moving.',scheduled,details,androidScheduleMode:AndroidScheduleMode.inexactAllowWhileIdle,matchDateTimeComponents:DateTimeComponents.time,payload:'habit:${habit.id}');
   }
