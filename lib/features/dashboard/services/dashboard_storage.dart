@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/storage/local_store.dart';
+import '../../../core/utils/local_date.dart';
 import '../models/daily_quest.dart';
 import '../../../core/storage/onboarding_storage.dart';
 
@@ -9,7 +10,7 @@ class DashboardStorage {
   static const _xpKey = 'player_total_xp';
   static const _streakKey = 'player_current_streak';
   static const _streakDayKey = 'player_last_streak_day';
-  static String _today() { final d = DateTime.now(); return '${d.year}-${d.month}-${d.day}'; }
+  static String _today() => LocalDate.key(DateTime.now());
 
   static Future<List<DailyQuest>> _starterQuests() async {
     final profile = await OnboardingStorage.readProfile();
@@ -30,7 +31,7 @@ class DashboardStorage {
   }
 
   static Future<List<DailyQuest>> getQuests() async {
-    final p = await SharedPreferences.getInstance();
+    final p = await LocalStore.getInstance();
     if (p.getString(_dayKey) != _today()) {
       await p.setString(_dayKey, _today());
       final starters = await _starterQuests();
@@ -70,8 +71,8 @@ class DashboardStorage {
     if (!wasCompleted && quests.every((e) => e.isCompleted)) {
       final today = _today();
       if (p.getString(_streakDayKey) != today) {
-        final yesterday = DateTime.now().subtract(const Duration(days: 1));
-        final yesterdayKey = '${yesterday.year}-${yesterday.month}-${yesterday.day}';
+        final yesterday = LocalDate.addDays(DateTime.now(),-1);
+        final yesterdayKey = LocalDate.key(yesterday);
         final previousDay = p.getString(_streakDayKey);
         final nextStreak = previousDay == yesterdayKey ? (p.getInt(_streakKey) ?? 0) + 1 : 1;
         await p.setInt(_streakKey, nextStreak);

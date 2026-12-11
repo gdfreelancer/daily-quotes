@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/storage/local_store.dart';
 import '../../quests/services/quest_storage.dart';
 import '../../habits/services/habit_storage.dart';
 import '../../dashboard/services/dashboard_storage.dart';
@@ -52,26 +52,12 @@ class ProgressionStorage {
     for (final item in milestones) { if (item.level > level) return item; }
     return null;
   }
-  static Future<int> totalXp() async => (await SharedPreferences.getInstance()).getInt(xpKey) ?? 0;
+  static Future<int> totalXp() async => (await LocalStore.getInstance()).getInt(xpKey) ?? 0;
 
-  static Future<void> recordXp({required int amount, required String source, required String description}) async {
-    if (amount == 0) return;
-    final p = await SharedPreferences.getInstance();
-    final now = DateTime.now();
-    final oldXp = p.getInt(xpKey) ?? 0;
-    final newXp = (oldXp + amount).clamp(0, 1 << 30).toInt();
-    await p.setInt(xpKey, newXp);
-    final oldLevel = levelForXp(oldXp);
-    final newLevel = levelForXp(newXp);
-    if (newLevel > oldLevel) {
-      final rank = milestoneFor(newLevel);
-      await _rewardEvent('level', rank != null && rank.level == newLevel ? rank.title : 'Level $newLevel', rank?.emoji ?? '⬆️', 0);
-    }
-    final emoji = amount < 0 ? '↩️' : source == 'Quest' ? '🎯' : source == 'Challenge' ? '🏆' : source == 'Achievement' ? '🏅' : '⚡';
-    await _rewardEvent(source.toLowerCase(), description, emoji, amount);
-    final history = List<Map<String,Object?>>.from((jsonDecode(p.getString(_xpHistoryKey) ?? '[]') as List).map((e)=>Map<String,Object?>.from(e as Map)));
-    history.insert(0, {'id':now.microsecondsSinceEpoch.toString(),'amount':amount,'source':source,'description':description,'date':now.toIso8601String()});
-    await p.setString(_xpHistoryKey,jsonEncode(history.take(1000).toList()));
+  static Future<bool> recordXp({required int amount, required String source, required String description, String? eventId}) async {
+    if (amount == 0) return false;
+    final store = await LocalStore.getInstance();
+    return store.recordXpEvent(eventId:eventId ?? '${source.toLowerCase()}_${DateTime.now().microsecondsSinceEpoch}',amount:amount,source:source,description:description);
   }
 
   static Future<List<Map<String,Object?>>> xpHistory() async {
@@ -118,7 +104,7 @@ class ProgressionStorage {
       'legend':level>=50,
     };
     var changed=false;
-    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await recordXp(amount:achievement.rewardXp,source:'Achievement',description:achievement.title);}}
+    for(final achievement in achievements){if(checks[achievement.id]==true&&!stored.contains(achievement.id)){stored.add(achievement.id);changed=true;await recordXp(amount:achievement.rewardXp,source:'Achievement',description:achievement.title,eventId:'achievement_${achievement.id}');}}
     if(changed)await p.setStringList(_unlockedKey,stored);
     return stored;
   }
