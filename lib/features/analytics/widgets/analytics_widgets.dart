@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../services/analytics_storage.dart';
-import '../services/analytics_storage.dart';
 
 class AnalyticsCard extends StatelessWidget {
   const AnalyticsCard({super.key,required this.child,this.padding=18});
